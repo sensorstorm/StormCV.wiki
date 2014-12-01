@@ -5,7 +5,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 + [Examples](Examples.md): contains a number of example StormCV topologies
 + [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
 + [Advanced](Advanced.md): describes how you can make your own Operations, extend the model, implement groupings etc.
-+ [Javadoc](apidocs/index.html): StormCV's java documentation
++ [Javadoc](http://sensorstorm.bitbucket.org/stormcv/index.html): StormCV's java documentation
 
 # Introduction
 StormCV is an extension of [Apache Storm](http://storm.incubator.apache.org/) specifically designed to support the development of distributed computer-vision pipelines. Storm enables the development and deployment of fault tolerant processing pipelines called topologies which can process streams of data. The topologies are made up out of spouts (responsible for pushing data into the topology) and bolts (responsible for processing of data) which work on data packages called tuples. Developers can specify how many of each spout and bolt should be deployed on the cluster which makes the platform highly scalable. A simple topology such as [streamreader →  face detector →  database storer] can be deployed on 3 cores to handle only 1 stream or on 300 cores to support 100 streams. The StormCV platform has been successfully used on a 160 core cluster to detect faces, extract SIFT points and calculate color histograms for video frames. 
