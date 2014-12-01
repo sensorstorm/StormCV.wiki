@@ -1,5 +1,6 @@
 # StormCV
 StormCV enables the use of Storm for video processing by adding computer vision (CV) specific operations and data model. This page gives a brief introduction about the platform and describes how to get started. A number of other pages cover the platform in more detail:
+
 + [Basics](Basics.md): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
 + [Examples](Examples.md): contains a number of example StormCV topologies
 + [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
