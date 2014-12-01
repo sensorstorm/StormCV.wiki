@@ -1,42 +1,35 @@
-# Welcome
+# StormCV
+StormCV enables the use of Storm for video processing by adding computer vision (CV) specific operations and data model. This page gives a brief introduction about the platform and describes how to get started. A number of other pages cover the platform in more detail:
+* [Basics](Basics.md): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
+* [Examples](Examples.md): contains a number of example StormCV topologies
+* [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
+* [Advanced](Advanced.md): describes how you can make your own Operations, extend the model, implement groupings etc.
+* [Javadoc](apidocs/index.html): StormCV's java documentation
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+# Introduction
+StormCV is an extension of [Apache Storm](http://storm.incubator.apache.org/) specifically designed to support the development of distributed computer-vision pipelines. Storm enables the development and deployment of fault tolerant processing pipelines called topologies which can process streams of data. The topologies are made up out of spouts (responsible for pushing data into the topology) and bolts (responsible for processing of data) which work on data packages called tuples. Developers can specify how many of each spout and bolt should be deployed on the cluster which makes the platform highly scalable. A simple topology such as [streamreader →  face detector →  database storer] can be deployed on 3 cores to handle only 1 stream or on 300 cores to support 100 streams. The StormCV platform has been successfully used on a 160 core cluster to detect faces, extract SIFT points and calculate color histograms for video frames. 
 
-## Wiki features
+StormCV enables the use of Storm for video processing by adding computer vision (CV) specific operations and data model. The model includes Frame and Feature objects and StormCV is shipped with common CV operations such as face detection, feature extraction (SIFT, SURF), color histograms and more. The platform uses [OpenCV](http://opencv.org/) for most of its CV operations and it is relatively easy to use this library for other functions. Although designed to work on video streams the platform also supports the analysis of video files and images. In the end both video streams and files are simply sequences of images…
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
+Figures below show topologies that can be created using StormCV. The one directly below simply reads a stream, detects faces which are drawn into an outgoing mpjeg stream.
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+![image alt text](image_0.png)
 
-Go ahead and try:
+The second topology reads video files and extracts SIFT and (dense) Optical Flow features which are stored in some database. Extraction of features is done in parallel by two different bolts.
 
-```
-$ git clone https://sensorstorm@bitbucket.org/sensorstorm/stormcv.git/wiki
-```
+![image alt text](image_1.png)
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+# Prerequisites
+In order to work with StormCV you need two things: java version 1.7 or higher and a statically build OpenCV 2.4.8 library for the platform you are working on. StormCV is shipped with a number of OpenCV builds: windows 32 and 64 bit, Mac 64 bit and 64 bit Ubuntu 12.04 that can be used. OpenCV can be build by following this [guide](http://docs.opencv.org/doc/tutorials/introduction/desktop_java/java_dev_intro.html). It is possible to run some parts of StormCV without OpenCV (like scaling and grayscale) but most CV operations require an OpenCV build present on the classpath.
 
-## Syntax highlighting
+Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven  ](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
 
+# Getting started
+The best way to get started is to read the [basics page](Basics.md) of this guide followed by execution of the example topologies described [here](Examples.md). The examples package can found in the repository.
 
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
+#License
+Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
 
-[Pygments]: http://pygments.org/
+[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
 
-
-Here's an example of some Python code:
-
-```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
