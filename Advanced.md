@@ -10,15 +10,17 @@ Whenever possible try to chain multiple operations within the same bolt, see exa
 
 StormCV requires registered FileConnector implementations to get files from remote locations. The current distribution only contains 2 connectors; one for local files and one for Amazon S3 buckets. It is possible to add connectors by implementing the FileConnector interface and register their classes within StormCVConfig. Fetchers that have to read remote files use registered connectors to do this. The schema of the URI pointing to some location is used to get the right connector. For example the URI ‘s3://bucket/some/path’ will be passed to the S3Connector because of its ‘s3’ schema. Fetchers do not need to be changed to make this work. The FileConnector functions that need to be implemented should speak for themselves: 
 
-* init(StormCVConfig): is called directly after construction and enables connectors to initialize themselves, possibly using parameters registered in the config (for example username and password).
+* prepare(Map stormConf): is called directly after construction and enables connectors to initialize themselves, possibly using parameters registered in the config (for example username and password).
+
+* setExtensions(String[] extensions): is used to set acceptable file extensions used by the list() function. The ImageFetcher for example will use the setExtentions function to dictate images to be listed.
 
 * moveTo(URI): moves the current working point (file or directory) to the specified URI
 
-* ListFiles(): lists the files within the current working directory (if it is a directory)
+* copyFile(File localFile, boolean delete): uploaded the provided file to the current working point on the remote location. If delete is set to true the local file must be deleted after the upload has finished
 
-* downloadAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
+* list(): lists the files within the current working directory (if it is a directory) given the extensions set
 
-* uploadFile(File): uploaded the provided file to the current working point on the remote location
+* getAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
 
 ## Developing Fetchers
 
