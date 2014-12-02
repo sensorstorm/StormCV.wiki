@@ -58,9 +58,44 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 ### Developing CustomGroupings?
 
 ### Extending the model
+If the current model does not suit your needs you can extend it or create your own objects. Extending the model requires three steps:
+
+1. Create a new class which extends CVParticle or an already existing class in the model package. You can add whatever fields you want in the class.
+
+2. Create a Serializer for the new Class by extending nl.tno.stormcv.model.serializer.CVParticleSerializer and implementing it accordingly
+
+3. Register the serializer in the StormCVConfig when you build a topology so the platform can actually (de)serialize objects of the newly created class.
+
+The serializer actually serializes objects from and to Storm Tuples and from and type byte representations which is required when the object is nested within another object.
+
+    public class DummySerializer extends CVParticleSerializer<YourClass> {
+
+        // specifies the field names of YourClass that will be serialized and in what order
+		protected List<String> getTypeFields() { }
+
+        // write fields of YourClass as a set of Values in the exact same order specified in getTypeFields()!
+		protected Values getValues(YourClass object) throws IOException { }
+
+        // create an object of YourClass given the values provided in the tuple. These values are the one written in the getValues() function
+	        protected YourClass createObject(Tuple inputTuple) throws IOException {}
+
+        // writes YourClass object to the kryoOutput. See the method body for examples.
+		protected void writeObject(Kryo kryo, Output kryoOutput, YourClass object) throws Exception {
+                	kryoOutput.writeInt(object.someInt());
+			kryoOutput.writeString(object.someString());
+			kryo.writeObject(kryoOutput, object.someNestedObject());
+        	}
+
+        // reads the fields of YourClass from the kryo input in the same order they were written in writeObject(...). See the method body for examples
+		protected YourClass readObject(Kryo kryo, Input input, Class<YourClass> clas, String streamId, long sequenceNr) throws Exception {
+			int someInt = input.readInt();
+			String someString = input.readString();
+			Object object = kryo.readObject(input, ObjectClass.class);
+			return new YourClass(streamId, sequenceNr, someInt, someString, object);
+		}
+	}
 
 # Tips & Tricks
-
 Remove the image from Frame objects as early in the topology as possible. Retaining images within Frames can consume a lot of bandwidth. A single Frame being processed by three bolts will also be be transmitted three times (unless bolts are located on the same server). Imagine how this affects the network load when processing each frame (encoded as JPG) from a large number of streams. Hence the tip is to ditch the actual images as early in the topology as possible and start processing the calculated features.
 
 Whenever possible try to chain multiple operations within the same bolt, see [example 4](Examples.md) how this can be done. This tip follows the reasoning from the one described above. Transmitting the same frame multiple times consumes more bandwidth and also CPU resources due to (de)serialization.
