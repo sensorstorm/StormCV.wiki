@@ -32,11 +32,9 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 	public class DummyOpenCVOperation extends OpenCVOperation<Frame> implements SingleInputOperation<Frame> {
 		
 		// nothing to prepare so this remains empty
-		@Override
 		protected void prepareOpenCVOp(Map stormConf, TopologyContext context) throws Exception{ }
 		
 		// execute is called by the bolt that received input
-		@Override
 		public List<Frame> execute(Frame input) throws Exception {
 			// create Mat object
 			Mat mat = bytes2Mat(input.getImageBytes());
@@ -66,7 +64,7 @@ If the current model does not suit your needs you can extend it or create your o
 
 3. Register the serializer in the StormCVConfig when you build a topology so the platform can actually (de)serialize objects of the newly created class.
 
-The serializer actually serializes objects from and to Storm Tuples and from and type byte representations which is required when the object is nested within another object.
+The serializer actually serializes objects from and to Storm Tuples and from and type byte representations which is required when the object is nested within another object. Please see the [kryo documentation](https://github.com/EsotericSoftware/kryo) how this works. A small example is given below.
 
 	public class DummySerializer extends CVParticleSerializer<YourClass> {
 
