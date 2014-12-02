@@ -68,25 +68,25 @@ If the current model does not suit your needs you can extend it or create your o
 
 The serializer actually serializes objects from and to Storm Tuples and from and type byte representations which is required when the object is nested within another object.
 
-    public class DummySerializer extends CVParticleSerializer<YourClass> {
+	public class DummySerializer extends CVParticleSerializer<YourClass> {
 
-        // specifies the field names of YourClass that will be serialized and in what order
+		// specifies the field names of YourClass that will be serialized and in what order
 		protected List<String> getTypeFields() { }
 
-        // write fields of YourClass as a set of Values in the exact same order specified in getTypeFields()!
+		// write fields of YourClass as a set of Values in the exact same order specified in getTypeFields()!
 		protected Values getValues(YourClass object) throws IOException { }
 
-        // create an object of YourClass given the values provided in the tuple. These values are the one written in the getValues() function
-	        protected YourClass createObject(Tuple inputTuple) throws IOException {}
+		// create an object of YourClass given the values provided in the tuple. These values are the one written in the getValues() function
+		protected YourClass createObject(Tuple inputTuple) throws IOException {}
 
-        // writes YourClass object to the kryoOutput. See the method body for examples.
+		// writes YourClass object to the kryoOutput. See the method body for examples.
 		protected void writeObject(Kryo kryo, Output kryoOutput, YourClass object) throws Exception {
-                	kryoOutput.writeInt(object.someInt());
+			kryoOutput.writeInt(object.someInt());
 			kryoOutput.writeString(object.someString());
 			kryo.writeObject(kryoOutput, object.someNestedObject());
-        	}
+		}
 
-        // reads the fields of YourClass from the kryo input in the same order they were written in writeObject(...). See the method body for examples
+		// reads the fields of YourClass from the kryo input in the same order they were written in writeObject(...). See the method body for examples
 		protected YourClass readObject(Kryo kryo, Input input, Class<YourClass> clas, String streamId, long sequenceNr) throws Exception {
 			int someInt = input.readInt();
 			String someString = input.readString();
