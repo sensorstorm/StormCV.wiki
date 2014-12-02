@@ -12,7 +12,7 @@ StormCV requires registered FileConnector implementations to get files from remo
 
 * copyFile(File localFile, boolean delete): uploaded the provided file to the current working point on the remote location. If delete is set to true the local file must be deleted after the upload has finished
 
-* list(): lists the files within the current working directory (if it is a directory) given the extensions set
+* list(): lists the files within the current working directory given the extensions set. If the current working point is a file that matches the configured extensions it should return this file.
 
 * getAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
 
