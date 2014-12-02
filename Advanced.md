@@ -39,8 +39,7 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 		
 		// nothing to prepare so this remains empty
 		@Override
-		protected void prepareOpenCVOp(Map stormConf, TopologyContext context) 
-			throws Exception{}
+		protected void prepareOpenCVOp(Map stormConf, TopologyContext context) throws Exception{ }
 		
 		// execute is called by the bolt that received input
 		@Override
