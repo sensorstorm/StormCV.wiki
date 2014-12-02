@@ -26,7 +26,7 @@ In order to work with StormCV you need two things: java version 1.7 or higher an
 Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven  ](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
 
 # Getting started
-The best way to get started is to read the [basics page](Basics.md) of this guide followed by execution of the example topologies described [here](Examples.md). The examples package can found in the repository.
+The best way to get started is to read the [basics page](Basics.md) of this guide followed by execution of the example topologies described [here](Examples.md). These examples can be found within a simple stand alone Java (Ecliplse) project present in the repository.
 
 #License
 Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
