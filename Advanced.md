@@ -1,9 +1,3 @@
-# Tips & Tricks
-
-Remove the image from Frame objects as early in the topology as possible. Retaining images within Frames can consume a lot of bandwidth. A single Frame being processed by three bolts will also be be transmitted three times (unless bolts are located on the same server). Imagine how this affects the network load when processing each frame (encoded as JPG) from a large number of streams. Hence the tip is to ditch the actual images as early in the topology as possible and start processing the calculated features.
-
-Whenever possible try to chain multiple operations within the same bolt, see example 4 how this can be done. This tip follows the reasoning from the one described above. Transmitting the same frame multiple times consumes more bandwidth and also CPU cycles due to (de)serialization.
-
 # Extending StormCV
 
 ## Adding FileConnectors
@@ -64,3 +58,9 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 ### Developing CustomGroupings?
 
 ### Extending the model
+
+# Tips & Tricks
+
+Remove the image from Frame objects as early in the topology as possible. Retaining images within Frames can consume a lot of bandwidth. A single Frame being processed by three bolts will also be be transmitted three times (unless bolts are located on the same server). Imagine how this affects the network load when processing each frame (encoded as JPG) from a large number of streams. Hence the tip is to ditch the actual images as early in the topology as possible and start processing the calculated features.
+
+Whenever possible try to chain multiple operations within the same bolt, see [example 4](Examples.md) how this can be done. This tip follows the reasoning from the one described above. Transmitting the same frame multiple times consumes more bandwidth and also CPU resources due to (de)serialization.
