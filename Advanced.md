@@ -53,7 +53,7 @@ Fetchers are responsible to read data and are executed within Storm Spouts. Crea
 		// called when the topology is deactivated and can be used to free resoruces, write state etc
 		public void deactivate(){}
 	
-		// is called by the spout to request new data (can be NULL) 
+		// is called by the spout to request new data (result can be NULL) 
 		public Frame fetchData(){
 			// read frames from some source, for example from this.localFile
 			return new Frame("streamId", 0L, this.imageType, SomeImage, 0L, new Rectangle(0, 0, 800, 640));
