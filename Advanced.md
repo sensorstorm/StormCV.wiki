@@ -126,6 +126,11 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 	}
 
 # Tips & Tricks
-Remove the image from Frame objects as early in the topology as possible. Retaining images within Frames can consume a lot of bandwidth. A single Frame being processed by three bolts will also be be transmitted three times (unless bolts are located on the same server). Imagine how this affects the network load when processing each frame (encoded as JPG) from a large number of streams. Hence the tip is to ditch the actual images as early in the topology as possible and start processing the calculated features.
+**Remove images from Frame objects** as early in the topology as possible. Retaining images within Frames can consume a lot of bandwidth. A single Frame being processed by three bolts will also be be transmitted three times (unless bolts are located on the same server). Imagine how this affects the network load when processing each frame (encoded as JPG) from a large number of streams. Hence the tip is to ditch the actual images as early in the topology as possible and start processing the calculated features.
 
-Whenever possible try to chain multiple operations within the same bolt, see [example 4](Examples.md) how this can be done. This tip follows the reasoning from the one described above. Transmitting the same frame multiple times consumes more bandwidth and also CPU resources due to (de)serialization.
+**Chain operations within a single bolt** whenever possible to minimize overhead. This tip follows the reasoning from the one described above. Transmitting the same frame multiple times consumes more bandwidth and also CPU resources due to (de)serialization.  See [example 4](Examples.md) how this can be done.
+
+**Estimate parallelism hints for bolts** is tricky business, especially in larger topologies. A good way to start is to run the topology locally with a parallelismHint of 1 for each spout/bolt and register a MetricsConsumer as shown below). In local mode this consumer will print all kinds of metrics for each type of bolt in the topology to the console (every 60 seconds). One of those metrics is the *execute latency* which tells you how long it takes a bolt to fully process a tuple. This information can be used to estimate the number of each type of bolt relative to each other. If bolt A takes 100ms and bolt B 350ms it is logicall that you need atleast 3.5 times more B bolts than A bolts. This same trick can be used by deploing the topology on the cluster and looking at the average execute latency reported in the web UI. *It usually takes a number of iterations to get this right!*
+
+    // adding a metrics consumer to the StormCVConfig
+    conf.registerMetricsConsumer(LoggingMetricsConsumer.class);
