@@ -66,30 +66,62 @@ If the current model does not suit your needs you can extend it or create your o
 
 The serializer actually serializes objects from and to Storm Tuples and from and type byte representations which is required when the object is nested within another object. Please see the [kryo documentation](https://github.com/EsotericSoftware/kryo) how this works. A small example is given below.
 
+**Class**
+	
+	// a dummy CVParticle class containing three fields
+	public class YourClass extends CVParticle {
+		
+		private int someInt;
+		private String someString;
+		private Feature feature;
+
+		public YourClass(String streamId, long sequenceNr, int someInt, String someString, Feature feature){
+			super(streamId, sequenceNr);
+			this.someInt = someInt;
+			this.someString = someString;
+			this.feature = feature;
+		}
+
+		// and some getters and setters...
+	}
+
+**Serializer**
+
+	// Serializer implementation for YourClass
 	public class DummySerializer extends CVParticleSerializer<YourClass> {
 
 		// specifies the field names of YourClass that will be serialized and in what order
-		protected List<String> getTypeFields() { }
+		protected List<String> getTypeFields() {
+			List<String> fields = new ArrayList<String>(3);
+			fields.add("someInt");
+			fields.add("someString");
+			fields.add("feature");
+			return fields;
+		}
 
 		// write fields of YourClass as a set of Values in the exact same order specified in getTypeFields()!
-		protected Values getValues(YourClass object) throws IOException { }
+		protected Values getValues(YourClass object) throws IOException {
+			return new Values(object.getSomeInt(), object.getSomeString(), object.getFeature());
+		}
 
 		// create an object of YourClass given the values provided in the tuple. These values are the one written in the getValues() function
-		protected YourClass createObject(Tuple inputTuple) throws IOException {}
+		protected YourClass createObject(Tuple inputTuple) throws IOException {
+			return new 
+		}
 
 		// writes YourClass object to the kryoOutput. See the method body for examples.
 		protected void writeObject(Kryo kryo, Output kryoOutput, YourClass object) throws Exception {
-			kryoOutput.writeInt(object.someInt());
-			kryoOutput.writeString(object.someString());
-			kryo.writeObject(kryoOutput, object.someNestedObject());
+			kryoOutput.writeInt(object.getSomeInt());
+			kryoOutput.writeString(object.getSomeString());
+			kryo.writeObject(kryoOutput, object.getFeature());
 		}
 
 		// reads the fields of YourClass from the kryo input in the same order they were written in writeObject(...). See the method body for examples
 		protected YourClass readObject(Kryo kryo, Input input, Class<YourClass> clas, String streamId, long sequenceNr) throws Exception {
 			int someInt = input.readInt();
 			String someString = input.readString();
-			Object object = kryo.readObject(input, ObjectClass.class);
-			return new YourClass(streamId, sequenceNr, someInt, someString, object);
+			Feature feature = kryo.readObject(input, Feature.class);
+			return new YourClass(streamId, sequenceNr, someInt, someString, feature);
 		}
 	}
 
