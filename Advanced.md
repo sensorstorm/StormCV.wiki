@@ -17,6 +17,48 @@ StormCV requires registered FileConnector implementations to get files from remo
 * getAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
 
 ## Developing Fetchers
+Fetchers are responsible to read data and are executed within Storm Spouts. Creating your own Fetcher can be done by implementing the IFetcher interface. This interface is explained within the dummy implementation below. When the Fetcher must read data from remote locations it can instantiate its own ConnectionHolder using the StormCVConfiguration holding registered FileConnectors. 
+	
+	// dummy Fetcher implementation
+	public class DummyFetcher implements IFetcher<Frame> {
+
+		private String imageType;
+		private ConnectionHolder cHolder;
+		private List<String> locations;
+		private File localFile;
+
+		// do some preparation here, reading parameters from the stormConf for example
+		public void prepare(Map stormConf, TopologyContext context) throws Exception{
+			// read the preferred image encoding to be used
+			this.imageType = (String)stormConf.get(StormCVConfig.STORMCV_FRAME_ENCODING);
+			// initialize the connector holder which can be used to read data from remote soruces (like Amazon S3)
+			this.cHolder = new ConnectorHolder(stormConf);
+			// perform any other initialization stuff...
+			this.locations = (List<String>)stormConf.get("your_own_config_key");
+		}
+
+		// return the right type of Serializer, since this Fetcher produces Frames this method returns a FrameSerializer	
+		public CVParticleSerializer<Frame> getSerializer(){
+			return new FrameSerializer();
+		}
+
+		// called after preparation when the topology is activated
+		public void activate(){
+			String location = locations.remove(0);
+			FileConnector fc = cHolder.getConnector(location);
+			fc.moveTo(location);
+			this.localFile = fc.getAsFile();
+		}
+
+		// called when the topology is deactivated and can be used to free resoruces, write state etc
+		public void deactivate(){}
+	
+		// is called by the spout to request new data (can be NULL) 
+		public Frame fetchData(){
+			// read frames from some source, for example from this.localFile
+			return new Frame("streamId", 0L, this.imageType, SomeImage, 0L, new Rectangle(0, 0, 800, 640));
+		}
+	}
 
 ## Developing Operations
 
