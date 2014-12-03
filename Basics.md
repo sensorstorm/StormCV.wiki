@@ -16,7 +16,7 @@ A data model containing common computer vision (CV) primitives forms the core of
 
 4. Descriptor: represents a single descriptor as part of a Feature and contains a location indicating the spatial region the descriptor applies to an a float array with the actual values. In case of SIFT the descriptor will typically hold the location of the keypoint and the values of the 128 long descriptor.
 
-Each class in the model has its own Serializer which enables the platform to convert them to Storm Tuples and vise versa. Unless you want to extend the model you do not need to worry about the serialization.
+Each class in the model has its own Serializer which enables the platform to convert them to Storm Tuples and vise versa. Unless you want to extend the model (see the [Advanced page](Advanced.md)) you do not need to worry about the serialization.
 Using this model it is possible to analyze a frame and add different features to it. A Frame for example can have two Features (with names like ‘Face’ and ‘SIFT’) each containing multiple descriptors describing the faces and keypoints respectively. All operations in the platform take one or more of these objects as input and generates zero or more of these objects as output. The output is ‘emitted’ to the next step in the process (i.e. next bolt in the Storm topology). The code below shows how frames, features and descriptors can be created and used.
 
 	// create a new frame with a resolution of 800x640 but without the actual image
@@ -112,7 +112,7 @@ The use of Operations makes the platform very flexible. A single bolt can contai
 
 Groupings are part of Storm and control the way data is routed through the platform (also see [Storm Documentation](https://storm.apache.org/documentation/Concepts.html) and/or [Hortonworks description](http://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.1.2/bk_user-guide/content/ch_storm-using-basic-concepts.html)). When adding a Bolt to the topology you must specify at least one spout or bolt which output must be send to it and how the instance of the Bolt must be selected. Storm itself contains a number of groupsings like shuffleGrouping and fieldsGrouping which can be used in StormCV as well. Fields used within the model can be requested from the Serializers, so a  fieldGrouping on the name field of a Feature can be specified like this: fieldsGrouping("spout", new Fields(FeatureSerializer.NAME));
 
-StormCV contains a small number of custom groupings, see the javadoc for details:
+StormCV contains a small number of custom groupings, see the [javadoc](http://sensorstorm.bitbucket.org/stormcv/index.html) for details:
 
 1. FeatureGrouping: can be used to get only Feature objects with a specific name. If for example a Bolt produces different features but the next Bolt only wants ‘SIFT’ it can use this grouping. In essence the FeatureGrouping first performs a filter on all Feature’s it gets and only allows the types he is configured for.
 
