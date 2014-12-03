@@ -68,7 +68,7 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 
 **Class**
 	
-	// a dummy CVParticle class containing three fields
+	// a dummy custom CVParticle class containing three fields
 	public class YourClass extends CVParticle {
 		
 		private int someInt;
@@ -82,6 +82,13 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 			this.feature = feature;
 		}
 
+		public YourClass(Tuple tuple, int someInt, String someString, Feature feature){
+			super(tuple);
+			this.someInt = someInt;
+			this.someString = someString;
+			this.feature = feature;
+		}
+
 		// and some getters and setters...
 	}
 
@@ -90,12 +97,17 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 	// Serializer implementation for YourClass
 	public class DummySerializer extends CVParticleSerializer<YourClass> {
 
+		// static field names makes it easier to use them
+		public static final int SOME_INT = "someInt";
+		public static final String SOME_STRING = "someString";
+		public static final Feature FEATURE= "feature";
+
 		// specifies the field names of YourClass that will be serialized and in what order
 		protected List<String> getTypeFields() {
 			List<String> fields = new ArrayList<String>(3);
-			fields.add("someInt");
-			fields.add("someString");
-			fields.add("feature");
+			fields.add(SOME_INT);
+			fields.add(SOME_STRING);
+			fields.add(FEATURE);
 			return fields;
 		}
 
@@ -105,8 +117,9 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 		}
 
 		// create an object of YourClass given the values provided in the tuple. These values are the one written in the getValues() function
-		protected YourClass createObject(Tuple inputTuple) throws IOException {
-			return new 
+		protected YourClass createObject(Tuple tuple) throws IOException {
+			return new YourClass(tuple, tuple.getIntegerByField(SOME_INT), 
+				tuple.getStringByField(SOME_STRING), (Feature)tuple.getObjectByField(FEATURE) );
 		}
 
 		// writes YourClass object to the kryoOutput. See the method body for examples.
@@ -134,3 +147,8 @@ The serializer actually serializes objects from and to Storm Tuples and from and
 
     // adding a metrics consumer to the StormCVConfig
     conf.registerMetricsConsumer(LoggingMetricsConsumer.class);
+
+**Use setMaxSpoutPending(...) in the configuration** to throttle the Spouts within the topology by specifying the maximum number of uncompleted tuples each spout may have. Storm will temporarily stop requesting more data from Spouts (i.e. fetchers) when the specified maximum is reached which will avoid a flood of Frames in the topology. 
+
+    // specifying a maximum of 32 uncompleted frames per spout
+    conf.setMaxSpoutPending(32);
