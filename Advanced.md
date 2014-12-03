@@ -18,9 +18,9 @@ StormCV requires registered FileConnector implementations to get files from remo
 
 New FileConnector implementations must be registered in the StormCVConfiguration which enables Spouts and Bolts to use them:
 
-	// register connector class
+	// register connector class when you are defining the topology
 	config.registerConnector(YourFileConnector.class)
-	// It is possible to create a ConnectorHolder in the prepare function of Fetchers and Operations
+	// Create a ConnectorHolder in the prepare function of Fetchers and Operations
 	ConnectorHolder cHolder = new ConnectorHolder(stormConf);
 
 ## Developing Fetchers
