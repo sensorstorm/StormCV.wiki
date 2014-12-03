@@ -16,6 +16,13 @@ StormCV requires registered FileConnector implementations to get files from remo
 
 * getAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
 
+New FileConnector implementations must be registered in the StormCVConfiguration which enables Spouts and Bolts to use them:
+
+	// register connector class
+	config.registerConnector(YourFileConnector.class)
+	// It is possible to create a ConnectorHolder in the prepare function of Fetchers and Operations
+	ConnectorHolder cHolder = new ConnectorHolder(stormConf);
+
 ## Developing Fetchers
 Fetchers are responsible to read data and are executed within Storm Spouts. Creating your own Fetcher can be done by implementing the IFetcher interface. This interface is explained within the dummy implementation below. When the Fetcher must read data from remote locations it can instantiate its own ConnectionHolder using the StormCVConfiguration holding registered FileConnectors. 
 	
