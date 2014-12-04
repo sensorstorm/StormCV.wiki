@@ -44,7 +44,7 @@ Note, each of these objects always contains two fields which are used for routin
 
 2. sequenceNr: a Long value indicating the place of an object within the channel. Within StormCV this usually is the frame number.
 
-These two pieces of information are always required and are used throughout the platform for grouping and sorting purposes. 
+These two pieces of information are always required and are used throughout the platform for grouping and sorting purposes.  In addition each object contains a metadata Map<String, Object> which can be used to add metadata to each object within the model, for example the original URI a frame was taken from. 
 
 ## Fetchers
 
@@ -60,7 +60,7 @@ The actual processing of video, consuming and producing objects from the model, 
 
 5. FetchAndOperateFetcher: enables the use of an Operation within the spout. For example a StreamFrameFetcher can be combined with a ScaleOperation which will also be executed within the spout. This minimizes data transfer from Spout to Bolt.
 
-Frames are encoded as jpg images by default but the encoding can be specified in the StormCV Configuration.
+Frames are encoded as jpg images by default but the encoding can be specified in the StormCV Configuration. Each of these Fetcher implementations add the URI where a frame originates from to the metadata map within the frame (key = 'uri').
 
 ## Operations
 
