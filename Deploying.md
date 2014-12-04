@@ -4,7 +4,14 @@ Deploying a StormCV topology is not different from deploying any other Storm top
 
 **Step 1: build the topology and package it as a JAR file.**
 
-Create your topology in some main method, see for example the section ‘Building computer vision topologies’, and put StormSubmitter.submitTopology(...) at the end to indicate it must be deployed remotely. Package the project as a jar file containing all libraries you need *except for the Storm ones!* Without a dependency manager / build tool this is a bit of a hassle so I advise you to use one (like Maven which is described [here](http://storm.incubator.apache.org/documentation/Maven.html)). Since all Storm dependencies are already present on the cluster you do not need to package those in the jar file. This can be accomplished by adding <scope>provided</scope> to your Storm dependency. Make sure that the native libraries required are packaged as well; it does not matter where they are in the jar file as long as they are present. Since these libraries are platform dependent you have to make sure that you include the right build for the platforms in your cluster. Note: this version of StormCV does not support multiple operating systems within the same cluster!
+The repository contains a Boilerplate project called *stormcv-deploy* that can be used to package topologies in such a way they can be deployed on a Storm cluster. It is a Maven project so Maven is needed to do the actual building and packaging, use for example the Eclips M2 plugin. The stormcv-deploy contains one class with a main method which contains the code to define and configure the topology. This code is almost the same as the code in the examples but should end with StormSubmitter  as shown below:
+
+    // a single line does the actual topology deployment...
+    StormSubmitter.submitTopology("some_topology_name", conf, builder.createTopology());
+
+Simply build the project using maven with goal 'package' (in Eclipse: right-click on the project --> Run as --> Maven build) to create the jar file that can be deployed. Any additional resources used by the topology like model files can be placed in the src/main/resources directory which will be included in the jar file. *Note, any opencv libraries build by yourself should also be put here so the platform can locate and load them!* Also see [this page](http://storm.incubator.apache.org/documentation/Maven.html) for more information on topology building using maven. The screenshot below shows the build process in eclipse, the jar file can be found in the target directory. 
+
+![image alt text](maven_package.png)
 
 **Step 2: deploy the topology**
 
