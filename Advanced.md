@@ -75,10 +75,10 @@ Fetchers are responsible to read data and are executed within Storm Spouts. Crea
 
 ### OpenCV operations
 
-StormCV contains the abstract class OpenCVOperation that makes it relatively easy to create Operations that work with OpenCV. Loading of the configured OpenCV library is done automatically when OpenCVOperation is extended. This also enables the use of utility functions to convert Java BufferedImages into OpenCV Mat objects and vice-versa. An example implementation that only does this conversion is shown below.
+StormCV contains the abstract class OpenCVOperation that makes it relatively easy to create Operations that work with OpenCV. Loading of the configured OpenCV library is done automatically when OpenCVOperation is extended. Conversion of BufferedImages to Mat and back can be found in the ImageUtils class. An example OpenCVOp implementation that only does this conversion is shown below.
 
 	// a dummy operation that will create and return Frame objects
-	public class DummyOpenCVOperation extends OpenCVOperation<Frame> implements SingleInputOperation<Frame> {
+	public class DummyOpenCVOp extends OpenCVOperation<Frame> implements SingleInputOperation<Frame> {
 		
 		// nothing to prepare so this remains empty
 		protected void prepareOpenCVOp(Map stormConf, TopologyContext context) throws Exception{ }
@@ -86,9 +86,9 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 		// execute is called by the bolt that received input
 		public List<Frame> execute(Frame input) throws Exception {
 			// create Mat object
-			Mat mat = bytes2Mat(input.getImageBytes());
+			Mat mat = ImageUtils.bytes2Mat(input.getImageBytes());
 			// turn mat back into an image (or bytes representing the image)
-			BufferedImage image = Mat2ImageBytes(mat, Frame.JPG_IMAGE);
+			BufferedImage image = ImageUtils.Mat2ImageBytes(mat, Frame.JPG_IMAGE);
 			// put the image back in the Frame object
 			input.setImage(image, Frame.JPG_IMAGE);
 			// return your result
