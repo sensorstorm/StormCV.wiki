@@ -76,49 +76,49 @@ Operations are responsible for performing actions on frames and or features. The
 ### SingleInputOperations
 A single input operation works on a single frame. The following code implements an dummy SingleInputOperations:
 
-// a dummy SingleInputOperation
-package nl.tno.stormcv.operation;
+	// a dummy SingleInputOperation
+	package nl.tno.stormcv.operation;
 
-import java.util.List;
-import java.util.Map;
+	import java.util.List;
+	import java.util.Map;
 
-import nl.tno.stormcv.model.CVParticle;
-import nl.tno.stormcv.model.Frame;
-import nl.tno.stormcv.model.serializer.CVParticleSerializer;
-import backtype.storm.task.TopologyContext;
+	import nl.tno.stormcv.model.CVParticle;
+	import nl.tno.stormcv.model.Frame;
+	import nl.tno.stormcv.model.serializer.CVParticleSerializer;
+	import backtype.storm.task.TopologyContext;
 
-public class DummySingleInputOp implements ISingleInputOperation<Frame> {
+	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
 
-	public DummySingleInputOp() {
-		// TODO Auto-generated constructor stub
-	}
+		public DummySingleInputOp() {
+			// TODO Auto-generated constructor stub
+		}
 
-	@Override
-	public void prepare(Map stormConf, TopologyContext context)
-			throws Exception {
-		// TODO Auto-generated method stub
+		@Override
+		public void prepare(Map stormConf, TopologyContext context)
+				throws Exception {
+			// TODO Auto-generated method stub
 		
-	}
+		}
 
-	@Override
-	public void deactivate() {
-		// TODO Auto-generated method stub
+		@Override
+		public void deactivate() {
+			// TODO Auto-generated method stub
 		
-	}
+		}
 
-	@Override
-	public CVParticleSerializer<Frame> getSerializer() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		@Override
+		public CVParticleSerializer<Frame> getSerializer() {
+			// TODO Auto-generated method stub
+			return null;
+		}
 
-	@Override
-	public List<Frame> execute(CVParticle particle) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		@Override
+		public List<Frame> execute(CVParticle particle) throws Exception {
+			// TODO Auto-generated method stub
+			return null;
+		}
 
-}
+	}
 
 
 
