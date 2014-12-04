@@ -53,7 +53,7 @@ The following code is required to build the topology and run it locally. Go to [
 		e.printStackTrace();
 	}
 
-Note that this topology sends each frame three times which might consume alot of bandwidth. Within a normal scenario it is logicall to compute features early in the topology and drop the frames. 
+Note that this topology sends each frame three times which might consume a lot of bandwidth. Within a normal scenario it is logical to compute features early in the topology and drop the frames. 
 
 ## Example 2 - face detection
 
@@ -174,7 +174,7 @@ Please see TilingTopology.java within the examples for the full code and impleme
 
 ## Example 6 - GroupOfFrames
 
-This example shows the use of the FrameGroupingOperation which collects a configurable number of frames and puts them in a GroupOfFrames object before sending it to the next bolt. This enables the topology to use BatchOperations without the use of a Batcher which in turn makes it possible to put these BatchOperations in a more flexible way (for example use shuffleGrouping).The example topology below shows a pipeline used to: scale down frames, group two subsequent frames, perform Dense Optical Flow on them, convert the optical flow to grayscale and stream the result. The key element here is the grouping of frames which is very cheap and can be done by only one bolt followed by a potentially large number of OpticalFlow operations put in shufflegrouping. 
+This example shows the use of the FrameGroupingOperation which collects a configurable number of frames and puts them in a GroupOfFrames object before sending it to the next bolt. This enables the topology to use BatchOperations without the use of a Batcher which in turn makes it possible to put these BatchOperations in a more flexible way (for example use shuffleGrouping).The example topology below shows a pipeline used to: scale down frames, group two subsequent frames, perform Dense Optical Flow on them, convert the optical flow to grayscale and stream the result. The key element here is the grouping of frames which is very cheap and can be done by only one bolt followed by a potentially large number of OpticalFlow operations put in shuffleGrouping. 
 
 ![image alt text](image_9.png)
 
@@ -202,7 +202,7 @@ The code below only shows the toplogy from the GrameGrouper up to the Drawer. Pl
 
 ## Example 7 - FetchAndOperate
 
-StormCV contains a special type of Fetcher that enables the use of an Operation directly within the spout. This method minimizes data transfer but can only be used if the operation can keep up with the fetcher. A typical usecase is to scale frames or convert them to grayscale before emitting it to the next bolt. This example shows a rather ‘extreme’  example with a Fetcher and a SequentialFeaturesOperation which makes it possible to perform an unlimited number of operations within the spout. The topology is shown below.
+StormCV contains a special type of Fetcher that enables the use of an Operation directly within the spout. This method minimizes data transfer but can only be used if the operation can keep up with the fetcher. A typical use case is to scale frames or convert them to grayscale before emitting it to the next bolt. This example shows a rather ‘extreme’  example with a Fetcher and a SequentialFeaturesOperation which makes it possible to perform an unlimited number of operations within the spout. The topology is shown below.
 
 ![image alt text](image_10.png)
 
