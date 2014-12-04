@@ -74,7 +74,7 @@ Operations are responsible for performing actions on frames and or features. The
 - BatchOperations work on a list of frames
 
 ### SingleInputOperations
-A single input operation works on a single frame. The following code implements an dummy SingleInputOperations:
+A single input operation works on a single frame. The following code implements an dummy single input operation which just returns the input:
 
 	// a dummy single input operation that returns the input
 	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
@@ -109,6 +109,36 @@ A single input operation works on a single frame. The following code implements 
 
 
 ### BatchOperations
+A batch operation works on a multiple frames. The following code implements an dummy batch operation which just returns the input:
+
+	// a dummy single input operation that returns the input
+	public class DummyBatchOp implements IBatchOperation<Frame> {
+		private FrameSerializer serializer = new FrameSerializer();
+
+		@Override
+		public void prepare(Map stormConf, TopologyContext context)
+				throws Exception {
+			// Code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
+		}
+
+		@Override
+		public void deactivate() {
+			// Code to clean up after the topology has run.
+			
+		}
+
+		@Override
+		public CVParticleSerializer<Frame> getSerializer() {
+			// The serializer to use, here the frame serializer is chosen.
+			return serializer;
+		}
+
+		@Override
+		public List<Frame> execute(List<CVParticle> input) throws Exception {
+			// Code that runs on each frame, here it simply returns the input frames.
+			return input;
+		}
+	}
 
 ### OpenCV operations
 
