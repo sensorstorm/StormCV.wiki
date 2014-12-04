@@ -76,27 +76,13 @@ Operations are responsible for performing actions on frames and or features. The
 ### SingleInputOperations
 A single input operation works on a single frame. The following code implements an dummy SingleInputOperations:
 
-	// a dummy SingleInputOperation
-	package nl.tno.stormcv.operation;
-
-	import java.util.List;
-	import java.util.Map;
-
-	import nl.tno.stormcv.model.CVParticle;
-	import nl.tno.stormcv.model.Frame;
-	import nl.tno.stormcv.model.serializer.CVParticleSerializer;
-	import backtype.storm.task.TopologyContext;
-
+	// a dummy single input operation that returns the input
 	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
-
-		public DummySingleInputOp() {
-			// TODO Auto-generated constructor stub
-		}
 
 		@Override
 		public void prepare(Map stormConf, TopologyContext context)
 				throws Exception {
-			// TODO Auto-generated method stub
+			// Here goes any code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
 		
 		}
 
