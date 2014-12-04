@@ -7,15 +7,23 @@ Deploying a StormCV topology is not different from deploying any other Storm top
 The repository contains a Boilerplate project called *stormcv-deploy* that can be used to package topologies in such a way they can be deployed on a Storm cluster. It is a Maven project so Maven is needed to do the actual building and packaging, use for example the Eclips M2 plugin. The stormcv-deploy contains one class with a main method which contains the code to define and configure the topology. This code is almost the same as the code in the examples but should end with StormSubmitter  as shown below:
 
     // a single line does the actual topology deployment...
-    StormSubmitter.submitTopology("some_topology_name", conf, builder.createTopology());
+    StormSubmitter.submitTopology("Your_topology_name", conf, builder.createTopology());
 
-Simply build the project using maven with goal 'package' (in Eclipse: right-click on the project --> Run as --> Maven build) to create the jar file that can be deployed. Any additional resources used by the topology like model files can be placed in the src/main/resources directory which will be included in the jar file. *Note, any opencv libraries build by yourself should also be put here so the platform can locate and load them!* Also see [this page](http://storm.incubator.apache.org/documentation/Maven.html) for more information on topology building using maven. The screenshot below shows the build process in eclipse, the jar file can be found in the target directory. 
+Simply build the project using maven with goal 'package' (in Eclipse: right-click on the project --> Run as --> Maven build) to create the jar file that can be deployed. Any additional resources used by the topology like model files can be placed in the src/main/resources directory which will be included in the jar file. *Note, any opencv libraries build by yourself should also be put here so the platform can locate and load them!* Also see [this page](http://storm.incubator.apache.org/documentation/Maven.html) for more information on topology building using maven. The screenshot below shows the build process in eclipse, the jar file (including dependencies!) can be found in the target directory. 
 
 ![image alt text](maven_package.png)
 
 **Step 2: deploy the topology**
 
-The packaged topology can be deployed on any cluster using the ‘jar’ option in storms command line tool (see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)): storm jar topology-jar-path class …` `The topology is deployed on the nimbus node specified within the storm config.
+Before you can deploy any topology you need to have a Storm build on your local machine. Download storm [here](https://storm.apache.org/downloads.html) and extract it wherever you want. The bin directory contains the storm executable needed to deploy topologies, also see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)). To deploy the jar file generated in step 1 you have to execute the line below (the actual paths depends on your local setup!). 
+
+    storm jar stormcv-deploy-0.0.1-SNAPSHOT-jar-with-dependencies.jar nl.tno.stormcv.deploy.DeploymentTopology
+
+The topology is deployed on the nimbus node specified within the storm config. Please note that the stormcv-deploy topology is intended to run on 16 cores. Please lower the number of specified streams and parallelism of spouts and bolts to deploy this on a smaller cluster!
+
+Use the Storm Web UI to find the node that runs the streamer bolt and access this node on port 8558 to view the streamers webservice. The output should look like the screenshot below.
+
+![web service](deployed_output.png)
 
 ## Deploying on Amazon EC2
 
