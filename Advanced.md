@@ -74,7 +74,7 @@ Operations are responsible for performing actions on frames and or features. The
 - BatchOperations work on a list of frames
 
 ### SingleInputOperations
-A single input operation works on a single frame. The following code implements an dummy single input operation which just returns the input:
+A single input operation works on a single frame. Creating your own single input operation can be done by implementing the ISingleInputOperation interface. The following code implements this interface in a dummy single input operation which just returns the input:
 
 	// a dummy single input operation that returns the input
 	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
@@ -109,7 +109,7 @@ A single input operation works on a single frame. The following code implements 
 
 
 ### BatchOperations
-A batch operation works on a multiple frames. The following code implements an dummy batch operation which just returns the input:
+A batch operation works on a multiple frames.  Creating your own batch operation can be done by implementing the IBatchOperation interface. The following code implements this interface in a dummy batch operation which just returns the input:
 
 	// a dummy single input operation that returns the input
 	public class DummyBatchOp implements IBatchOperation<Frame> {
