@@ -21,13 +21,13 @@ Before you can deploy any topology you need to have a Storm build on your local 
 
 The topology is deployed on the nimbus node specified within the storm config. Please note that the stormcv-deploy topology is intended to run on 16 cores. Please lower the number of specified streams and parallelism of spouts and bolts to deploy this on a smaller cluster!
 
-Use the Storm Web UI to find the node that runs the streamer bolt and access this node on port 8558 to view the streamers webservice. The output should look like the screenshot below.
+Use the Storm Web UI to find the node that runs the streamer bolt and access this node on port 8558 to view the streamers webservice. The output should look like the screenshot below; six streams with SIFT and SURF points drawn into one every 13 frames.
 
 ![web service](deployed_output.png)
 
 ## Deploying on Amazon EC2
 
-This section provides some starting points if you want to run topologies on Amazon’s EC2. First of all you need a login at aws.amazon.com and be familiar with Amazon AWS (have an account, ec2 credentials, keys etc). If you have no idea what im talking about please [sign up](http://aws.amazon.com) first and read [this tutorial](http://docs.aws.amazon.com/gettingstarted/latest/awsgsg-intro/gsg-aws-intro.html).
+This section provides some starting points if you want to run topologies on Amazon’s EC2. First of all you need a login at aws.amazon.com and be familiar with Amazon AWS (have an account, ec2 credentials, keys etc). If you have no idea what is meant by this please [sign up](http://aws.amazon.com) first and read [this tutorial](http://docs.aws.amazon.com/gettingstarted/latest/awsgsg-intro/gsg-aws-intro.html).
 
 In order to run a topology on Amazon AWS (or any other cloud) you need to install and configure Storm on the EC2 instances you want to run everything on. In order to get this done you can use the [storm-deploy-alternative](https://github.com/KasperMadsen/storm-deploy-alternative) developed by Kasper Madsen. This java program enables you to request EC2 instances of the type you want and install Storm 0.9.0.1 on them. Your EC2 credentials must be specified in credential.yaml.
 
