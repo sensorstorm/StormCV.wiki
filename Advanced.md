@@ -78,32 +78,32 @@ A single input operation works on a single frame. The following code implements 
 
 	// a dummy single input operation that returns the input
 	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
-
+		private FrameSerializer serializer = new FrameSerializer();
 		@Override
 		public void prepare(Map stormConf, TopologyContext context)
 				throws Exception {
-			// Here goes any code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
-		
+			// Code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
 		}
 
 		@Override
 		public void deactivate() {
-			// TODO Auto-generated method stub
-		
+			// Code to clean up after the topology has run.
 		}
 
 		@Override
 		public CVParticleSerializer<Frame> getSerializer() {
-			// TODO Auto-generated method stub
-			return null;
+			// The serializer to use, here the frame serializer is chosen.
+			return serializer;
 		}
 
 		@Override
 		public List<Frame> execute(CVParticle particle) throws Exception {
-			// TODO Auto-generated method stub
-			return null;
+			// Code that runs on each frame, here it simply returns the input frame.
+			List<Frame> result = new ArrayList<Frame>();
+			Frame sf = (Frame)particle;
+			result.add(sf);
+			return result;
 		}
-
 	}
 
 
