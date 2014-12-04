@@ -68,8 +68,58 @@ Fetchers are responsible to read data and are executed within Storm Spouts. Crea
 	}
 
 ## Developing Operations
+Operations are responsible for performing actions on frames and or features. They consist of basic operations that do not use the OpenCV library and operations that do. There are two types of operations:
+
+- SingleInputOperations work on single frames
+- BatchOperations work on a list of frames
 
 ### SingleInputOperations
+A single input operation works on a single frame. The following code implements an dummy SingleInputOperations:
+
+        // a dummy SingleInputOperation
+        package nl.tno.stormcv.operation;
+
+        import java.util.List;
+        import java.util.Map;
+
+        import nl.tno.stormcv.model.CVParticle;
+        import nl.tno.stormcv.model.Frame;
+        import nl.tno.stormcv.model.serializer.CVParticleSerializer;
+        import backtype.storm.task.TopologyContext;
+
+        public class EmptySingleInputOp implements ISingleInputOperation<Frame> {
+
+                public EmptySingleInputOp() {
+                        // TODO Auto-generated constructor stub
+                }
+
+                @Override
+                public void prepare(Map stormConf, TopologyContext context)
+                                throws Exception {
+                        // TODO Auto-generated method stub
+                        
+                }
+
+                @Override
+                public void deactivate() {
+                        // TODO Auto-generated method stub
+                        
+                }
+
+                @Override
+                public CVParticleSerializer<Frame> getSerializer() {
+                        // TODO Auto-generated method stub
+                        return null;
+                }
+
+                @Override
+                public List<Frame> execute(CVParticle particle) throws Exception {
+                        // TODO Auto-generated method stub
+                        return null;
+                }
+
+        }
+
 
 ### BatchOperations
 
