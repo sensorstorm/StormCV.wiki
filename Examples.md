@@ -232,6 +232,4 @@ Simply into:
 
 	StormSubmitter.submitTopology("topology_name", conf, builder.createTopology());
 
-Before a topology can be deployed on a cluster it needs to be packaged in a single jar file *excluding the storm library and it’s dependencies*. This packaging can be done using Maven (makes live easier… a lot…) but it is not required. The jar file can also contain additional resources such as model files and C libraries (for example OpenCV). 
-
-The packaged topology can be deployed on any cluster using the ‘jar’ option in storms command line tool (see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)): storm jar topology-jar-path class … The topology is deployed on the nimbus node specified within the local storm config. Please see the [deploying](Deploying.md) page for more information.
+Before a topology can be deployed on a cluster it needs to be packaged in a single jar file *excluding the storm library and it’s dependencies*. This packaging can be done using Maven (makes live easier… a lot…) but it is not required. The jar file can also contain additional resources such as model files and C libraries (for example OpenCV). See the [deployment](Deployment.md) guide how this package can be created and deployed on a cluster.
