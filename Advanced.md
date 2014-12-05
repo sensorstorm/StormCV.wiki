@@ -77,33 +77,32 @@ Operations are responsible for performing actions on frames and or features. The
 - SingleInputOperations work on single frames
 - BatchOperations work on a list of frames
 
+Both of them return zero or more objects of the model (GroupOfFrames, Frame, Feature or Descriptor). Depending on the type returned the Operation must also provide the right Serializer implementation. Hence, an operation returning Feature objects must also provide the FeatureSerializer. If the Operation returns something else than Feature it will cause serialization exceptions.  
+
 ### SingleInputOperations
-A single input operation works on a single frame. Creating your own single input operation can be done by implementing the ISingleInputOperation interface. The following code implements this interface in a dummy single input operation which just returns the input:
+A single input operation works on a single object it receives. Creating your own single input operation can be done by implementing the ISingleInputOperation interface. The following code implements this interface in a dummy single input operation which just returns the input:
 
 	// a dummy single input operation that returns the input
 	public class DummySingleInputOp implements ISingleInputOperation<Frame> {
-		private FrameSerializer serializer = new FrameSerializer();
-		@Override
+
 		public void prepare(Map stormConf, TopologyContext context)
 				throws Exception {
 			// Code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
 		}
 
-		@Override
 		public void deactivate() {
 			// Code to clean up after the topology has run.
 		}
 
-		@Override
 		public CVParticleSerializer<Frame> getSerializer() {
 			// The serializer to use, here the frame serializer is chosen.
-			return serializer;
+			return new FrameSerializer();
 		}
 
-		@Override
 		public List<Frame> execute(CVParticle particle) throws Exception {
 			// Code that runs on each frame, here it simply returns the input frame.
 			List<Frame> result = new ArrayList<Frame>();
+			if(!(particle instanceof Frame) return result; // check if the particle is a Frame instance
 			Frame sf = (Frame)particle;
 			result.add(sf);
 			return result;
@@ -117,27 +116,21 @@ A batch operation works on a multiple frames.  Creating your own batch operation
 
 	// a dummy single input operation that returns the input
 	public class DummyBatchOp implements IBatchOperation<Frame> {
-		private FrameSerializer serializer = new FrameSerializer();
 
-		@Override
 		public void prepare(Map stormConf, TopologyContext context)
 				throws Exception {
 			// Code that needs to be called once to initialize the operation, such as libraries or dependencies on the initialization parameters of the Topology.
 		}
 
-		@Override
 		public void deactivate() {
 			// Code to clean up after the topology has run.
-			
 		}
 
-		@Override
 		public CVParticleSerializer<Frame> getSerializer() {
 			// The serializer to use, here the frame serializer is chosen.
-			return serializer;
+			return new FrameSerializer();
 		}
 
-		@Override
 		public List<Frame> execute(List<CVParticle> input) throws Exception {
 			// Code that runs on each frame, here it simply returns the input frames.
 			return input;
