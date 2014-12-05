@@ -4,6 +4,8 @@
 
 StormCV requires registered FileConnector implementations to get files from remote locations. The current distribution only contains 2 connectors; one for local files and one for Amazon S3 buckets. It is possible to add connectors by implementing the FileConnector interface and register their classes within StormCVConfig. Fetchers that have to read remote files use registered connectors to do this. The schema of the URI pointing to some location is used to get the right connector. For example the URI ‘s3://bucket/some/path’ will be passed to the S3Connector because of its ‘s3’ schema. Fetchers do not need to be changed to make this work. The FileConnector functions that need to be implemented should speak for themselves: 
 
+* getProtocol(): returns the protocol the connector can work with, i.e. http, ftp, file etc
+
 * prepare(Map stormConf): is called directly after construction and enables connectors to initialize themselves, possibly using parameters registered in the config (for example username and password).
 
 * setExtensions(String[] extensions): is used to set acceptable file extensions used by the list() function. The ImageFetcher for example will use the setExtentions function to dictate images to be listed.
@@ -15,6 +17,8 @@ StormCV requires registered FileConnector implementations to get files from remo
 * list(): lists the files within the current working directory given the extensions set. If the current working point is a file that matches the configured extensions it should return this file.
 
 * getAsFile(): download the current working file to the local filesystem and return the File reference once the download is done. Files should typically be downloaded to the local systems temp directory.
+
+* deepCopy() returns a new instance of itself including any configuration like username and passwords. Copies can be used by bolts to access the same remote location using different instances (for example for parallel downloading of files).
 
 New FileConnector implementations must be registered in the StormCVConfiguration which enables Spouts and Bolts to use them:
 
