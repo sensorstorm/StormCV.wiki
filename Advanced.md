@@ -166,7 +166,30 @@ StormCV contains the abstract class OpenCVOperation that makes it relatively eas
 
 ### Grouping operations within Bolts
 
-### Developing CustomGroupings?
+### Developing CustomGroupings
+Groupings determine how data is routed through topologies by selecting the next task a piece of data will be sent to. If there are for example three instances of a specific bolt (i.e. parallelism hint of 3) the the specified grouping must decide for each tuple which from the three tasks it must be send to. Storm contains some groupings like ShuffleGrouping and FieldsGrouping but it is also possible to make your own by implementing the *CustomStreamGrouping* interface. The implementation below shows how this can be done.
+
+	// simple implementation that chooses the task randomly (i.e. same as shuffleGrouping)
+	public class RandomGrouping implements CustomStreamGrouping {
+	
+		private List<Integer> targetTasks; // list holding the id's of possible targets to send data to
+
+		// prepare the grouping, most important is to get the list with target task id's
+		public void prepare(WorkerTopologyContext context, GlobalStreamId streamId, List<Integer> targetTasks) {
+			this.targetTasks = targetTasks;
+		}
+
+		// return the id's of tasks to sent the tuple (values) to. 
+		// returning multiple id's will mean the data is duplicated
+		// returning an empty list will cause the system to drop the tuple; this can be used to filter items!
+		public List<Integer> chooseTasks(int taskId, List<Object> values) {
+			List<Integer> targets = new ArrayList<Integer>(); // list with id's to sent the values to
+			else targets.add( targetTasks.get( (int)Math.floor(Math.random() * targetTasks.size()) ) );
+			return targets;
+		}
+	}
+
+As described in this example Groupings have the ability to duplicate data or filter it. Filtering items will not break Storms fault tolerance model.
 
 ### Extending the model
 If the current model does not suit your needs you can extend it or create your own objects. Extending the model requires three steps:
