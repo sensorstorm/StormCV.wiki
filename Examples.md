@@ -6,7 +6,9 @@ Most of the examples require the right OpenCV library to be loaded which can be 
 	
 	conf.put(StormCVConfig.STORMCV_OPENCV_LIB, "mac64_opencv_java248.dylib");
 
-If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to load the right library which might not work (depending on platform).
+If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to load the right library which might not work (depending on platform). 
+
+Please note that these examples have been designed to run on localhost and thus require a small number of spouts/bolts. The example topologies can be enlarged by adding more data to process and increasing the [parallelism hints](https://storm.apache.org/documentation/Understanding-the-parallelism-of-a-Storm-topology.html) of spouts and bolts. This can be done on localhost as well but will only increase the number of threads but will not give any performance boost.
 
 ## Example 1 - scaling and grayscale
 Is covered in the [Getting Started](Getting_started.md) page.
