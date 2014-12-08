@@ -1,8 +1,6 @@
 # Example computer vision topologies
 
-Have you read the (Getting Started)[Getting_started.md) page yet? If not please do before reading this page since it will describe the steps to set-up the examples on your machine!
-
-StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute. The basics are explained using a number of examples which include the most important code. The full version of these example can also be found in the stormcv examples package. Please note that these examples have been designed to run on localhost and thus require a small number of spouts/bolts. The example topologies can be enlarged by adding more data to process and increasing the [parallelism hints](https://storm.apache.org/documentation/Understanding-the-parallelism-of-a-Storm-topology.html) of spouts and bolts. This can be done on localhost as well but will only increase the number of threads but will not give any performance boost.
+Have you read the [Getting Started](Getting_started.md) page yet? If not please do before reading this page since it will describe the steps to set-up the examples on your machine and run Example 1!
 
 Most of the examples require the right OpenCV library to be loaded which can be specified in the StormCVConfig like:
 	
@@ -11,51 +9,7 @@ Most of the examples require the right OpenCV library to be loaded which can be 
 If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to load the right library which might not work (depending on platform).
 
 ## Example 1 - scaling and grayscale
-
-The first topology does not require OpenCV and hence can be executed *without an OpenCV library *on the classpath. This topology reads publicly available streams from street cameras, scales them, converts them to grayscale and streams the result using a web service as a MJPEG stream. The actual topology looks like this:
-
-![image alt text](image_3.png)
-
-The Streamer creates a web service on port 8558 (by default) which enables users to see the output of the topology which is typically useful for testing purposes. Note that the StreamerOperation is a BatchOperation; it waits until multiple subsequent frames are present before sending the first frame to any clients. 
-
-The following code is required to build the topology and run it locally. Go to [http://localhost:8558/streaming/tiles](http://localhost:8558/streaming/tiles) to see the result of the running topology (available once it is *fully started*), clicking an image will open the stream. You can alter to frameSkip parameter to extract and analyse more or less frames. Please see GrayscaledTopology.java within the examples for the full code.
-
-	List<String> urls = new ArrayList<String>(); // list with streams to be read
-	urls.add( "rtsp://streaming3.webcam.nl:1935/n224/n224.stream" );
-	urls.add("rtsp://streaming3.webcam.nl:1935/n233/n233.stream");
-	
-	int frameSkip = 13;
-	TopologyBuilder builder = new TopologyBuilder();
-	
-	// add a spout with StreamFrameFetcher which will read the streams
-	builder.setSpout("spout", 
-		new CVParticleSpout( new StreamFrameFetcher(urls).frameSki(frameSkip) ) , 1 );
-	
-	// add a bolt with grayscale operation to turn frames to gray (listens to spout)
-	builder.setBolt("grayscale", new SingleInputBolt( new GrayscaleOperation()),1)
-		.shuffleGrouping("spout");
-	
-	// add a bolt with scale operation to scale down frames to 66% of the original size. This bolt gets input from grayscale
-	builder.setBolt("scale", new SingleInputBolt( new ScaleImageOperation(0.66f)), 1)
-		.shuffleGrouping("grayscale");
-	
-	// add batch bolt which will wait for 2 subsequent frames from scale bolt before streaming them
-	builder.setBolt("streamer", new BatchInputBolt( 
-			new SlidingWindowBatcher(2, frameSkip).maxSize(6), 
-			new MjpegStreamingOperation().port(8558).framerate(5)).groupBy(new Fields(FrameSerializer.STREAMID)
-		), 1).shuffleGrouping("scale");
-	
-	// the code below executes this topology on localhost		
-	try {
-		LocalCluster cluster = new LocalCluster();
-		cluster.submitTopology( "grayscaled", conf, builder.createTopology() );
-		Utils.sleep(120*1000);
-		cluster.shutdown();
-	} catch (Exception e){
-		e.printStackTrace();
-	}
-
-Note that this topology sends each frame three times which might consume a lot of bandwidth. Within a normal scenario it is logical to compute features early in the topology and drop the frames. 
+Is covered in the [Getting Started](Getting_started.md) page.
 
 ## Example 2 - face detection
 
