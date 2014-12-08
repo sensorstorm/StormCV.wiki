@@ -2,6 +2,8 @@
 
 The following sections describe the concepts that make up StormCV. A basic understanding of the underlying platform Storm is required in order to fully understand it all. Please read Storm’s basic [tutorial](https://storm.apache.org/documentation/Tutorial.html) and [concepts](https://storm.apache.org/documentation/Concepts.html) if you are not yet familiar with Storm Spouts, Bolts and Groupings.  
 
+StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute. The basics are explained using a number of examples which include the most important code. The full version of these example can also be found in the stormcv examples package. 
+
 ## Model
 
 A data model containing common computer vision (CV) primitives forms the core of StormCV and are used to hold information and send them to bolts. The overview below is slightly simplified, see javadoc for a full description of these elements.
