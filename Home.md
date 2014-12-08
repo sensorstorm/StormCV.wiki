@@ -3,7 +3,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 
 + [Getting Started](Getting_started.md): describes the first small steps to get started with StormCV
 + [Examples](Examples.md): contains a number of example StormCV topologies
-+ [Basics](Basics.md): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
++ [StormCV's components](Basics.md): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
 + [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
 + [Advanced](Advanced.md): describes how you can make your own Operations, extend the model, implement groupings etc.
 + [Javadoc](http://sensorstorm.bitbucket.org/stormcv/index.html): StormCV's java documentation
