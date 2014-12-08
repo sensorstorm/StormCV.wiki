@@ -2,7 +2,14 @@
 
 The following sections describe the concepts that make up StormCV. A basic understanding of the underlying platform Storm is required in order to fully understand it all. Please read Storm’s basic [tutorial](https://storm.apache.org/documentation/Tutorial.html) and [concepts](https://storm.apache.org/documentation/Concepts.html) if you are not yet familiar with Storm Spouts, Bolts and Groupings.  
 
-StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute. The basics are explained using a number of examples which include the most important code. The full version of these example can also be found in the stormcv examples package. 
+StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute.
+
++ The **Model** contains a number of Java objects which are send from/to Spouts and Bolts. The model includes Frame, Feature and Descriptor classes which are (de) serialized to Storm Tuples automatically. Hence developers work with these objects rather than with Tuples.
++ **Fetchers** are responsible for reading imaging data and are executed within Spout's
++ **Operations** take one ore more objects from the model and produce zero or more output objects. They can for example receive a Frame and generate multiple Feature objects.
++ **Groupings** are part of Storm and control the way data is routed through the platform
+
+The actual work is done by Fetchers and Operations rather than Spouts and Bolts. As a result StormCV contains only a small number of the latter and a far greater number 
 
 ## Model
 
@@ -106,7 +113,7 @@ The OpticalFlowOperation for example is typically preceded by a SlidingWindowBat
 
 ![image alt text](image_2.png)
 
-It is possible to group Frames into a single object called GroupOfFrames en send this to bolts. When a GroupOfFrames is used it is possible to use a BatchOperation without a preceding Batcher. This method can be used to make the topology more scalable and robust since it enables the use of shuffleGroupings instead of fieldGroupings. However, the use of GroupOfFrames typically costs more bandwidth because frames are sent multiple times.
+It is possible to group Frames into a single object called GroupOfFrames and send this to bolts. When a GroupOfFrames is used it is possible to use a BatchOperation without a preceding Batcher. This method can be used to make the topology more scalable and robust since it enables the use of shuffleGroupings instead of fieldGroupings. However, the use of GroupOfFrames typically costs more bandwidth because frames are sent multiple times.
 
 The use of Operations makes the platform very flexible. A single bolt can contain one Operation but may also contain multiple Operations which are executed sequentially; each working on the output of the preceding one.  See [example 4](Examples.md) how this can be done. This freedom combined with the ability to perform batch operations should provide developers the tools to build the topologies they need.
 
