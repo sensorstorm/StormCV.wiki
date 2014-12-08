@@ -3,7 +3,7 @@
 ## The basics
 StormCV is used to define a image/video processing pipeline and deploy it on a Storm cluster. These processing pipeline may only contain a few steps or may, it does not really matter. The figure below shows a very simple example of a pipeline (called topology in Storm) that reads a stream, scales it down, converts frames to grayscale and streams the result out. 
 
-![simple topology](image_2.png)
+![simple topology](image_3.png)
 
 This linear topology can run on a single machine when it is only processing one stream (which requires only one spout/bolt of each type). It is possible to specify how many of each processing element you want. So for 10 streams you can have 5 stream readers (reading 2 streams each), 10 Scale operations, 4 Grayscale operations and 2 streamers (total of 21 elements) which should run on a cluster containing at least 21 CPU cores.
 
