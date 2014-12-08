@@ -1,4 +1,6 @@
-# Building computer vision topologies
+# Example computer vision topologies
+
+Have you read the (Getting Started)[Getting_started.md) page yet? If not please do before reading this page since it will describe the steps to set-up the examples on your machine!
 
 StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute. The basics are explained using a number of examples which include the most important code. The full version of these example can also be found in the stormcv examples package. Please note that these examples have been designed to run on localhost and thus require a small number of spouts/bolts. The example topologies can be enlarged by adding more data to process and increasing the [parallelism hints](https://storm.apache.org/documentation/Understanding-the-parallelism-of-a-Storm-topology.html) of spouts and bolts. This can be done on localhost as well but will only increase the number of threads but will not give any performance boost.
 
