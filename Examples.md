@@ -165,6 +165,7 @@ StormCV contains a special type of Fetcher that enables the use of an Operation 
 
 ![image alt text](image_10.png)
 
+	// List with operations to be executed on the output of the Fetcher
 	List<SingleInputOperation> operations = new ArrayList<SingleInputOperation>();
 	operations.add(new FeatureExtractionOperation("sift", FeatureDetector.SIFT, DescriptorExtractor.SIFT).outputFrame(true));
 	operations.add(new DrawFeaturesOperation() );
@@ -183,12 +184,14 @@ Only a few lines of code need to be changed in order to prepare the topologies d
 
 Change:
 
+	// simulate the topology locally
 	LocalCluster cluster = new LocalCluster();
 	cluster.submitTopology( "topology_name", conf, builder.createTopology() );
 	Utils.sleep(120*1000); 
 	cluster.shutdown();
 Simply into:
 
+	// deploy the topology on the nimbus node specified in the Storm configuration (storm.yaml file)
 	StormSubmitter.submitTopology("topology_name", conf, builder.createTopology());
 
 Before a topology can be deployed on a cluster it needs to be packaged in a single jar file *excluding the storm library and it’s dependencies*. This packaging can be done using Maven (makes live easier… a lot…) but it is not required. The jar file can also contain additional resources such as model files and C libraries (for example OpenCV). See the [deployment](Deploying.md) guide how this package can be created and deployed on a cluster.
