@@ -23,7 +23,8 @@ The following snippet shows the most important lines of code. Please see example
 
 Please see FacedetectionTopology.java within the examples for the full code.
 
-	List<String> files = new ArrayList<String>(); // list with files to process
+	//  list with files to process
+	List<String> files = new ArrayList<String>(); 
 	files.add( "file://path/to/directory" );
 	
 	TopologyBuilder builder = new TopologyBuilder();
