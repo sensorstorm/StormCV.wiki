@@ -19,7 +19,7 @@ The topology in this example simply reads a directory containing a couple of ima
 
 ![image alt text](image_4.png)
 
-The following snippet shows the most important lines of code. Please see example 1 or the code in the examples package how to run it locally. It is also possible to read a directory with images from a remote location, for example ftp by providing the url such as ftp://path/to/ftp/dir.
+The following snippet shows the most important lines of code. Please see example 1 or the code in the examples package how to run it locally. It is also possible to read a directory with images from a remote location, for example Amazon S3 bucket by providing the url such as s3://bucket/path/to/dir. This topology writes images to */output/facedetections* so check out this directory to see the progress of the topology. Since topologies run forever, even when there is no data, there is no indication that all data has been processed!
 
 Please see FacedetectionTopology.java within the examples for the full code.
 
@@ -54,7 +54,7 @@ The performance of this topology can be improved by increasing the number of bol
 
 ## Example 3 - extracting multiple features
 
-The second example reads video, performs two types of feature extraction in parallel and combines the result afterwards. Combining simply means putting them in the same Frame object before sending the total result to the next bolt. This topology would typically end with a bolt that stores this combined result but this is not important for this example.
+The second example reads video, performs two types of feature extraction in parallel and combines the result afterwards. Combining simply means putting them in the same Frame object before sending the total result to the next bolt. This topology would typically end with a bolt that stores this combined result but this is not important for this example. Similar to example 1 the output can be viewed at http://localhost:8558/streaming/tiles and 'tiles' can be clicked to see the video.
 
 ![image alt text](image_5.png)
 
@@ -84,7 +84,7 @@ Note that the Feature Combiner is a BatchOperation that requires 2 Feature objec
 
 ## Example 4 - Sequential operation
 
-An alternative topology that produces the exact same results is shown below. Within this topology the two feature extraction operations are executed subsequently using a SequentialFrameOperation. This minimizes the number of times a frame has to be emitted and avoids the dimensionality problem described before. However, the total execution time for a frame (from fetcher to last operation) takes longer. It really depends on the use case which alternative is best. By setting the parallelism hint for the fat bot to 3 this topology has the exact same number of resources than the one in example 3. Please see FatFeaturesTopology.java within the examples for the full code.
+An alternative topology that produces the exact same results is shown below. Within this topology the two feature extraction operations are executed subsequently using a SequentialFrameOperation. This minimizes the number of times a frame has to be emitted and avoids the dimensionality problem described before. However, the total execution time for a frame (from fetcher to last operation) takes longer. It really depends on the use case which alternative is best. By setting the parallelism hint for the fat bolt to 3 this topology has the exact same number of resources than the one in example 3. Please see FatFeaturesTopology.java within the examples for the full code.
 
 ![image alt text](image_6.png)
 
