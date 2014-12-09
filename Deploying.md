@@ -57,8 +57,7 @@ In order to run a topology on Amazon AWS (or any other cloud) you need to instal
 
 The example configuration.yaml below configures a cluster of two g2.2xlarge servers running Ubuntu 12.04 within Amazons eu-west (Ireland) datacenter. The image type specifies what OS and configuration must be deployed on the servers which is important because you need to provide an OpenCV build for that specific OS. The linux OpenCV library provided with StormCV works on this specific image. Note that each region has its own AMI’s so if you want to deploy a cluster somewhere else you need to specify the right image id you can find [here](http://cloud-images.ubuntu.com/locator/ec2/). 
 
-storm:
-
+    storm:
     - provider "aws-ec2"
     - storm-version "0.9.0.1"
     - zk-version "3.4.5"	
