@@ -97,9 +97,9 @@ An alternative topology that produces the exact same results is shown below. Wit
 	builder.setBolt("scale", new SingleInputBolt( new ScaleImageOperation(0.25f)), 1)
 		.shuffleGrouping("spout");
 	
-	// Three 'fat' bolts containing a SequentialFrameOperation will will emit a Frame object containing the detected Face and SIft features
+	// A 'FAT' Bolt containing a SequentialFrameOperation will will emit a Frame object containing the detected Face and SIFT features
 	builder.setBolt("fat_features", new SingleInputBolt( 
-			new SequentialFrameOperation(operations).outputFrame(true).retainImage(true) ), 3)
+			new SequentialFrameOperation(operations).outputFrame(true).retainImage(true) ), 3) // three instances of this bolt in the topology!
 		.shuffleGrouping("scale");
 
 ## Example 5 - Tiling
