@@ -39,7 +39,7 @@ Any additional resources used by the topology like model files can be placed in 
 
 **Step 2: deploy the topology**
 
-***Note: StormCV is based on Storm 0.9.2 and it is adviced to deploy it on storm clusters with the same version (or 0.9.1 which was tested)***
+***Note: StormCV is based on Storm 0.9.2 and it is advised to deploy it on storm clusters with the same version (or 0.9.1 which was tested)***
 
 Before you can deploy any topology you need to have a Storm build on your local machine. Download storm [here](https://storm.apache.org/downloads.html) and extract it wherever you want. The bin directory contains the storm executable needed to deploy topologies, also see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)). To deploy the jar file generated in step 1 you have to execute the line below (the actual paths depends on your local setup!). 
 
