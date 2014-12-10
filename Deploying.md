@@ -45,9 +45,11 @@ Before you can deploy any topology you need to have a Storm build on your local 
 
     storm jar stormcv-deploy-0.0.1-SNAPSHOT-jar-with-dependencies.jar nl.tno.stormcv.deploy.DeploymentTopology
 
-The topology is deployed on the nimbus node specified within the storm config file. Please note that the stormcv-deploy topology is intended to run on 16 cores. Please lower the number of specified streams and parallelism hints of spouts and bolts to deploy this on a smaller cluster!
+The topology is deployed on the nimbus node specified within the storm config file. Please note that the stormcv-deploy topology is intended to run on 13 cores. Please lower the number of specified streams and parallelism hints of spouts and bolts to deploy this on a smaller cluster! When you open Storm's Web-UI, probably on the Nimbus node of the clyster, and click your uploaded topology you will see something like the screenshot below. This screen contains a lot of information on the performance of your topology. It can be seen that the topology has been running for almost 3 minutes and the total time it takes from spout to streamer bolt is 1131 ms (including buffering etc). The UI also shows that the number of feature bolts is actually to high... this is seen from the capacity which is only 0.29 (i.e. 30% usage). This indicates that the number of bolts can be lowered to 3 (or 4 to be on the save side). 
 
-Use the Storm Web UI to find the node that runs the streamer bolt and access this node on port 8558 to view the streamers webservice. Make sure there is not firewall blocing this port... The output should look like the screenshot below; six streams with SIFT and SURF points drawn into the frames.
+![web ui](storm-ui.png)
+
+By clicking the streamer you can find out on what node this bolt is running and you can access this node on port 8558 to view the webservice. Make sure there is no firewall blocking this port! The output should look like the screenshot below; six streams with SIFT and SURF points drawn into the frames.
 
 ![web service](deployed_output.png)
 
