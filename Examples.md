@@ -8,6 +8,7 @@ Most of the examples require the right OpenCV library to be loaded which can be 
 	conf.put(StormCVConfig.STORMCV_OPENCV_LIB, "mac64_opencv_java248.dylib");
 
 The following libraries can be used:
+
 + win32_opencv_java248.dll
 + win64_opencv_java248.dll
 + mac64_opencv_java248.dylib
