@@ -3,10 +3,17 @@
 Have you read the [Getting Started](Getting_started.md) page yet? If not please do before reading this page since it will describe the steps to set-up the examples on your machine and run Example 1!
 
 Most of the examples require the right OpenCV library to be loaded which can be specified in the StormCVConfig like:
-	
+
+	// the opencv library to be used is defined globally in Storms configuration
 	conf.put(StormCVConfig.STORMCV_OPENCV_LIB, "mac64_opencv_java248.dylib");
 
-If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to load the right library which might not work (depending on platform). 
+The following libraries can be used:
++ win32_opencv_java248.dll
++ win64_opencv_java248.dll
++ mac64_opencv_java248.dylib
++ linux64_opencv_java248.so (works on Ubuntu 12.04 and 14.04 LTS)
+
+If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to load the right library given the platform it is being executed on. It is advised to specify the right library explicitly whenever possible to avoid linking exceptions. 
 
 Please note that these examples have been designed to run on localhost and thus require a small number of spouts/bolts. The example topologies can be enlarged by adding more data to process and increasing the [parallelism hints](https://storm.apache.org/documentation/Understanding-the-parallelism-of-a-Storm-topology.html) of spouts and bolts. This can be done on localhost as well but will only increase the number of threads but will not give any performance boost.
 
