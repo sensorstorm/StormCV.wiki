@@ -7,6 +7,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 + [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
 + [Advanced](Advanced.md): describes how you can make your own Operations, extend the model, implement groupings etc.
 + [Javadoc](http://sensorstorm.bitbucket.org/stormcv/index.html): StormCV's java documentation
++ [Maven](Maven.md): how to use Maven to get StormCV dependencies and package jar files which can be deployed
 
 # Prerequisites
 In order to work with StormCV you need three things:
