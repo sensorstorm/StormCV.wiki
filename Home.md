@@ -47,4 +47,4 @@ Licensed to the Apache Software Foundation (ASF) under one or more contributor l
 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-Also see the **[OpenCV Licence](http://opencv.org/license.html)**. 
+Also see the **[OpenCV License](http://opencv.org/license.html)**. 
