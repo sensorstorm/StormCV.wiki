@@ -1,5 +1,3 @@
-## Basic concepts
-
 The following sections describe the concepts that make up StormCV. A basic understanding of the underlying platform Storm is required in order to fully understand it all. Please read Storm’s basic [tutorial](https://storm.apache.org/documentation/Tutorial.html) and [concepts](https://storm.apache.org/documentation/Concepts.html) if you are not yet familiar with Storm Spouts, Bolts and Groupings.  
 
 StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute.
