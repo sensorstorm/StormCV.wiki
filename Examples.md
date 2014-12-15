@@ -19,7 +19,7 @@ If the STORMCV_OPENCV_LIB has not been specified the platform will attempt to lo
 Please note that these examples have been designed to run on localhost and thus require a small number of spouts/bolts. The example topologies can be enlarged by adding more data to process and increasing the [parallelism hints](https://storm.apache.org/documentation/Understanding-the-parallelism-of-a-Storm-topology.html) of spouts and bolts. This can be done on localhost as well but will only increase the number of threads but will not give any performance boost.
 
 ## Example 1 - scaling and grayscale
-Is covered in the [Getting Started](Getting_started.md) page.
+Is covered in the [Getting Started](Getting_started) page.
 
 ## Example 2 - face detection
 
@@ -202,4 +202,4 @@ Simply into:
 	// deploy the topology on the nimbus node specified in the Storm configuration (storm.yaml file)
 	StormSubmitter.submitTopology("topology_name", conf, builder.createTopology());
 
-Before a topology can be deployed on a cluster it needs to be packaged in a single jar file *excluding the storm library and it’s dependencies*. This packaging can be done using Maven (makes live easier… a lot…) but it is not required. The jar file can also contain additional resources such as model files and C libraries (for example OpenCV). See the [deployment](Deploying.md) guide how this package can be created and deployed on a cluster.
+Before a topology can be deployed on a cluster it needs to be packaged in a single jar file *excluding the storm library and it’s dependencies*. This packaging can be done using Maven (makes live easier… a lot…) but it is not required. The jar file can also contain additional resources such as model files and C libraries (for example OpenCV). See the [deployment](Deploying) guide how this package can be created and deployed on a cluster.
