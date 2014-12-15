@@ -1,13 +1,13 @@
 # StormCV
 StormCV enables the use of Storm for video processing by adding computer vision (CV) specific operations and data model. This page gives a brief introduction about the platform and describes how to get started. A number of other pages cover the platform in more detail:
 
-+ [Getting Started](Getting_started.md): describes the first small steps to get started with StormCV
-+ [Examples](Examples.md): contains a number of example StormCV topologies
-+ [StormCV's components](Basics.md): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
-+ [Deploying](Deploying.md): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
-+ [Advanced](Advanced.md): describes how you can make your own Operations, extend the model, implement groupings etc.
++ [Getting Started](Getting_started): describes the first small steps to get started with StormCV
++ [Examples](Examples): contains a number of example StormCV topologies
++ [StormCV's components](Basics): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
++ [Deploying](Deploying): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
++ [Advanced](Advanced): describes how you can make your own Operations, extend the model, implement groupings etc.
 + [Javadoc](http://sensorstorm.bitbucket.org/stormcv/index.html): StormCV's java documentation
-+ [Maven](Maven.md): how to use Maven to get StormCV dependencies and package jar files which can be deployed
++ [Maven](Maven): how to use Maven to get StormCV dependencies and package jar files which can be deployed
 
 # Prerequisites
 In order to work with StormCV you need three things:
@@ -35,10 +35,10 @@ The second topology reads video files and extracts SIFT and (dense) Optical Flow
 
 ![image alt text](image_1.png)
 
-Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven  ](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
+Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
 
 # Getting started
-The best way to get started is to read the [basics page](Basics.md) of this guide followed by execution of the example topologies described [here](Examples.md). These examples can be found within a simple stand alone Java (Eclipse) project present in the repository.
+The best way to get started is to read the [basics page](Basics) of this guide followed by execution of the example topologies described [here](Examples). These examples can be found within a simple stand alone Java (Eclipse) project present in the repository.
 
 #License
 Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
