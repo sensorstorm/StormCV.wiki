@@ -1,5 +1,3 @@
-##Getting Started
-
 ### The basics
 StormCV is used to define a image/video processing pipeline and deploy it on a Storm cluster. These processing pipeline may only contain a few steps or may, it does not really matter. The figure below shows a very simple example of a pipeline (called topology in Storm) that reads a stream, scales it down, converts frames to grayscale and streams the result out. 
 
