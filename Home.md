@@ -20,7 +20,7 @@ In order to work with StormCV you need three things:
     + 64 bit MacOS (mac64_opencv_java248.dylib)
     + 64 bit Ubuntu (linux64_opencv_java248.so, build on Ubuntu 12.04 LTS, also runs on 14.04 LTS)
 
-*Note: it is possible to run StormCV without OpenCV lib present if no OpenCV operations are used like scaling and grayscale (see [example 1](Getting_started.md)). However most interesting functions use OpenCV and hence need the library.* 
+*Note: it is possible to run StormCV without OpenCV lib present if no OpenCV operations are used like scaling and grayscale (see [example 1](Getting_started)). However most interesting functions use OpenCV and hence need the library.* 
 
 # Introduction
 StormCV is an extension of [Apache Storm](http://storm.incubator.apache.org/) specifically designed to support the development of distributed computer-vision pipelines. Storm enables the development and deployment of fault tolerant processing pipelines called topologies which can process streams of data. The topologies are made up out of spouts (responsible for pushing data into the topology) and bolts (responsible for processing of data) which work on data packages called tuples. Developers can specify how many of each spout and bolt should be deployed on the cluster which makes the platform highly scalable. A simple topology such as [streamreader →  face detector →  database storer] can be deployed on 3 cores to handle only 1 stream or on 300 cores to support 100 streams. The StormCV platform has been successfully used on a 160 core cluster to detect faces, extract SIFT points and calculate color histograms for video frames. 
