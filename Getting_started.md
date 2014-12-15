@@ -63,6 +63,6 @@ Now lets go through the important parts of the code:
 		e.printStackTrace();
 	}
  
-You can continue with other examples described [here](Examples.md) or read some more about StormCV's components and principles [here](Basics.md)
+You can continue with other examples described [here](Examples) or read some more about StormCV's components and principles [here](Basics)
 
  
