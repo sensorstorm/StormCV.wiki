@@ -1,5 +1,3 @@
-# Deploying topologies
-
 Deploying a StormCV topology is not different from deploying any other Storm topology and requires a running Storm cluster (Zookeeper, Nimbus and Workers) you can use. Instructions on how to install such a cluster can be found in this [tutorial](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). There are multiple resources on this topic so feel free to search yourself as well (be aware of older versions since they might not be valid anymore). The repository contains a *boilerplate Maven project called stormcv-deploy*, follow these steps to set it up:
 
 1. Open eclipse and install the Maven plugin:
@@ -53,7 +51,7 @@ By clicking the streamer you can find out on what node this bolt is running and 
 
 ![web service](deployed_output.png)
 
-## Deploying on Amazon EC2
+### Deploying on Amazon EC2
 
 This section provides some starting points if you want to run topologies on Amazon’s EC2. First of all you need a login at aws.amazon.com and be familiar with Amazon AWS (have an account, ec2 credentials, keys etc). If you have no idea what is meant by this please [sign up](http://aws.amazon.com) first and read [this tutorial](http://docs.aws.amazon.com/gettingstarted/latest/awsgsg-intro/gsg-aws-intro.html).
 
