@@ -60,7 +60,7 @@ This section provides some starting points if you want to run topologies on Amaz
 In order to run a topology on Amazon AWS (or any other cloud) you need to install and configure Storm on the EC2 instances you want to run everything on. In order to get this done you can use the [storm-deploy-alternative](https://github.com/KasperMadsen/storm-deploy-alternative) developed by Kasper Madsen. This java program enables you to request EC2 instances of the type you want and install Storm 0.9.0.1 on them. Your EC2 credentials must be specified in credential.yaml.
 
 The example configuration.yaml below configures a cluster of two g2.2xlarge servers running Ubuntu 12.04 within Amazons eu-west (Ireland) datacenter. The image type specifies what OS and configuration must be deployed on the servers which is important because you need to provide an OpenCV build for that specific OS. The linux OpenCV library provided with StormCV works on this specific image. Note that each region has its own AMI’s so if you want to deploy a cluster somewhere else you need to specify the right image id you can find [here](http://cloud-images.ubuntu.com/locator/ec2/). 
-
+```yaml
     storm:
     - provider "aws-ec2"
     - storm-version "0.9.0.1"
@@ -69,5 +69,5 @@ The example configuration.yaml below configures a cluster of two g2.2xlarge serv
     - region "eu-west-1"					# Region (Ireland)
     - g2.2xlarge {ZK, WORKER, MASTER, UI}	# Request service
     - g2.2xlarge {WORKER}					# Request service
-
+```
 Once the deploy script is done you have a running storm cluster which you can use to deploy your topologies on! Be patient when running the script since it might take 10 to 20 minutes to complete (depending on hardware). This script automatically configures the IP address of the Nimbus node so you can execute step 2 as described above directly when the script has finished. 
