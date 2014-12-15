@@ -29,11 +29,11 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 
 Figures below show topologies that can be created using StormCV. The one directly below simply reads a stream, detects faces which are drawn into an outgoing mpjeg stream.
 
-![image alt text](image_0.png)
+[[image_0.png]]
 
 The second topology reads video files and extracts SIFT and (dense) Optical Flow features which are stored in some database. Extraction of features is done in parallel by two different bolts.
 
-![image alt text](image_1.png)
+[[image_1.png]]
 
 Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
 
