@@ -17,10 +17,10 @@ Deploying a StormCV topology is not different from deploying any other Storm top
 **Step 1: build the topology and package it as a JAR file.**
 
 The stormcv-deploy contains one class with a main method which contains the code to define and configure the topology. This code is almost the same as the code in the examples but should end with StormSubmitter  as shown below:
-
-    // a single line does the actual topology deployment...
-    StormSubmitter.submitTopology("Your_topology_name", conf, builder.createTopology());
-
+```java
+// a single line does the actual topology deployment...
+StormSubmitter.submitTopology("Your_topology_name", conf, builder.createTopology());
+```
 Build this project and package it using the following steps:
 
 1. right-click on the project
