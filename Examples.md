@@ -1,5 +1,3 @@
-## Example computer vision topologies
-
 Have you read the [Getting Started](Getting_started) page yet? If not please do before reading this page since it will describe the steps to set-up the examples on your machine and run Example 1!
 
 Most of the examples require the right OpenCV library to be loaded which can be specified in the StormCVConfig like:
