@@ -25,7 +25,7 @@ A data model containing common computer vision (CV) primitives forms the core of
 
 4. Descriptor: represents a single descriptor as part of a Feature and contains a location indicating the spatial region the descriptor applies to an a float array with the actual values. In case of SIFT the descriptor will typically hold the location of the keypoint and the values of the 128 long descriptor.
 
-Each class in the model has its own Serializer which enables the platform to convert them to Storm Tuples and back. Unless you want to extend the model (see the [Advanced page](Advanced.md)) you do not need to worry about the serialization.
+Each class in the model has its own Serializer which enables the platform to convert them to Storm Tuples and back. Unless you want to extend the model (see the [Advanced page](Advanced)) you do not need to worry about the serialization.
 Using this model it is possible to analyze a frame and add different features to it. A Frame for example can have two Features (with names like ‘Face’ and ‘SIFT’) each containing multiple descriptors describing the faces and keypoints respectively. All operations in the platform take one or more of these objects as input and generates zero or more of these objects as output. The output is ‘emitted’ to the next step in the process (i.e. next bolt in the Storm topology). The code below shows how frames, features and descriptors can be created and used.
 
 	// create a new frame with a resolution of 800x640 but without the actual image
@@ -115,7 +115,7 @@ The OpticalFlowOperation for example is typically preceded by a SlidingWindowBat
 
 It is possible to group Frames into a single object called GroupOfFrames and send this to bolts. When a GroupOfFrames is used it is possible to use a BatchOperation without a preceding Batcher. This method can be used to make the topology more scalable and robust since it enables the use of shuffleGroupings instead of fieldGroupings. However, the use of GroupOfFrames typically costs more bandwidth because frames are sent multiple times.
 
-The use of Operations makes the platform very flexible. A single bolt can contain one Operation but may also contain multiple Operations which are executed sequentially; each working on the output of the preceding one.  See [example 4](Examples.md) how this can be done. This freedom combined with the ability to perform batch operations should provide developers the tools to build the topologies they need.
+The use of Operations makes the platform very flexible. A single bolt can contain one Operation but may also contain multiple Operations which are executed sequentially; each working on the output of the preceding one.  See [example 4](Examples) how this can be done. This freedom combined with the ability to perform batch operations should provide developers the tools to build the topologies they need.
 
 ## Grouping
 
