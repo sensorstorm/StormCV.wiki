@@ -12,7 +12,7 @@ The example above can be found in the *stormcv_examples* project within the repo
  2. open Eclipse and import the *stormcv_examples* project from your local repository into your eclipse workspace (beside src/ and lib/ there should be a resoruces/data directory containing a number of faceX.jpg images and two mp4 files)
  3. open *E1_GrayScaledTopology.java* within the nl.tno.stormcv.example package. This class defines the topology as shown above (lines 42 - 61), the rest of the code is global configuration.
  4. Running this class will build the topology and execute it in local (simulation) mode. This will generate a bunch of logging information in the console and depending on your hardware it might take some time (30 seconds) to set it all up.
- 5. Open a browser when the local topology has started and go to (http://localhost:8558/streaming/tiles)[http://localhost:8558/streaming/tiles] to see the output. There should be two images and refreshing the page will refresh the images as well. Click one of the images to see the actual mpjg stream generated. If you get an empty gray web page it means the topology is set up but streams are not yet being read, keep refreshing the page until you get output.
+ 5. Open a browser when the local topology has started and go to [http://localhost:8558/streaming/tiles](http://localhost:8558/streaming/tiles) to see the output. There should be two images and refreshing the page will refresh the images as well. Click one of the images to see the actual mpjg stream generated. If you get an empty gray web page it means the topology is set up but streams are not yet being read, keep refreshing the page until you get output.
  
 Now lets go through the important parts of the code:
 ```java
@@ -29,7 +29,7 @@ TopologyBuilder builder = new TopologyBuilder();
 	
 // add a spout with StreamFrameFetcher which will read the streams defined in the urls list
 builder.setSpout("spout", 
-	new CVParticleSpout( new StreamFrameFetcher(urls).frameSki(frameSkip) ) // add a basic Spout containing the StreamFrameFetcher
+	new CVParticleSpout( new StreamFrameFetcher(urls).frameSkip(frameSkip) ) // add a basic Spout containing the StreamFrameFetcher
 	 , 1 ); // the '1' at the end indicates there is only one instance of this spout in the topology
 	
 // add a bolt with scale operation to scale down frames to 66% of the original size. 
