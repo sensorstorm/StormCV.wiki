@@ -57,8 +57,8 @@ builder.setBolt("drawer", new SingleInputBolt(
 The performance of this topology can be improved by increasing the number of bolts of the slowest step in the topology, in this example the FaceDetector. The number can easily be increased by changing the ‘parallelism hint’ for this bolt as shown in the line below (changed from 1 to 8). Each frame from the stream reader is randomly send to one of the two FaceDetector bolts present. 
 ```java
 builder.setBolt("face_detect_bolt", new SingleInputBolt(
-	new HaarCascadeOperation("face", "lbpcascade_frontalface.xml").outputFrame(true)),8)
-.shuffleGrouping("spout");
+	new HaarCascadeOperation("face", "lbpcascade_frontalface.xml").outputFrame(true)
+), 8).shuffleGrouping("spout"); // <-- the '8' in this line indicates the number of bolt instances
 ```
 
 ### Example 3 - extracting multiple features
@@ -184,9 +184,9 @@ int frameSkip = 13;
 TopologyBuilder builder = new TopologyBuilder();
 builder.setSpout("spout", new CVParticleSpout( 
 	new FetchAndOperateFetcher( // meta fetcher to combine a Fetcher and Operation
-	new StreamFrameFetcher(urls).frameSkip(frameSkip), // normal fetcher
-	new equentialFrameOperation(operations).outputFrame(true).retainImage(true) // sequential operation executed on fetcher output
-)) , 2 );
+		new StreamFrameFetcher(urls).frameSkip(frameSkip), // normal fetcher
+		new equentialFrameOperation(operations).outputFrame(true).retainImage(true) // sequential operation executed on fetcher output
+	)) , 2 );
 ```
 
 ### Running examples on a cluster
