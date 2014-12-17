@@ -13,7 +13,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 In order to work with StormCV you need three things:
 
 + java SDK 1.7 or higher
-+ 'installed' **storm 0.9.2** binaries which are needed to deploy Storm topologies on a cluster
++ 'installed' **storm 0.9.2** binaries which are needed to deploy Storm topologies on a cluster (the examples can be executed without these binaries)
 + a statically build OpenCV 2.4.8 library for your development platform. StormCV is shipped with a number of OpenCV builds (see list below). You have to build the library yourself if its not yet supported (see this [guide](http://docs.opencv.org/2.4.4-beta/doc/tutorials/introduction/desktop_java/java_dev_intro.html)): 
 
     + 32 and 64 bit Windows dll's (win32_opencv_java248.dll, win64_opencv_java248.dll)
@@ -47,4 +47,4 @@ Licensed to the Apache Software Foundation (ASF) under one or more contributor l
 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-Also see the **[OpenCV License](http://opencv.org/license.html)**. 
+Also see the **[OpenCV License](http://opencv.org/license.html)**. Please note that the OpenCV build also contains the [non-free modules](http://docs.opencv.org/modules/nonfree/doc/nonfree.html)!
