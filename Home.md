@@ -35,10 +35,10 @@ The second topology reads video files and extracts SIFT and (dense) Optical Flow
 
 [[image_1.png]]
 
-Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven](http://maven.apache.org)which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
+Once you are ready to build and deploy topologies on a cluster it is advisable to use [Maven](http://maven.apache.org) which makes the packaging of the jar file easier. It is also a good idea to create a Storm cluster of your own so you get a better understanding this platform and its components. This can simply be a single node cluster on your own machine which you use to get the hang of things. The actual set-up of a single- or multi-node cluster is described [here](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). 
 
 # Getting started
-The best way to get started is to read the [basics page](Basics) of this guide followed by execution of the example topologies described [here](Examples). These examples can be found within a simple stand alone Java (Eclipse) project present in the repository.
+The best way to get started is to read the [getting started](Getting_started) page (duh...) which describes how example1 can be executed. Once this is done you can continue with other [examples](Examples) or familiarise yourself with StormCV's [basics](Basics). 
 
 #License
 Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
@@ -47,4 +47,4 @@ Licensed to the Apache Software Foundation (ASF) under one or more contributor l
 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-Also see the **[OpenCV License](http://opencv.org/license.html)**. Please note that the OpenCV build also contains the [non-free modules](http://docs.opencv.org/modules/nonfree/doc/nonfree.html)!
+Also see the [OpenCV License](http://opencv.org/license.html). Please note that the OpenCV build also contains the [non-free modules](http://docs.opencv.org/modules/nonfree/doc/nonfree.html)!
