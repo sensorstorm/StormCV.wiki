@@ -8,7 +8,7 @@ This linear topology can run on a single machine when it is only processing one 
 ### Executing the example
 The example above can be found in the *stormcv_examples* project within the repository. Execute the following steps assume you have a bisic understanding of Git and work with the Eclipse IDE:
 
- 1. clone the repository *git clone https://sensorstorm@bitbucket.org/sensorstorm/stormcv.git*
+ 1. clone the repository `git clone https://github.com/sensorstorm/StormCV.git`
  2. open Eclipse and import the *stormcv_examples* project from your local repository into your eclipse workspace (beside src/ and lib/ there should be a resoruces/data directory containing a number of faceX.jpg images and two mp4 files)
  3. open *E1_GrayScaledTopology.java* within the nl.tno.stormcv.example package. This class defines the topology as shown above (lines 42 - 61), the rest of the code is global configuration.
  4. Running this class will build the topology and execute it in local (simulation) mode. This will generate a bunch of logging information in the console and depending on your hardware it might take some time (30 seconds) to set it all up.
