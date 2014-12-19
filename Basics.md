@@ -3,15 +3,15 @@ The following sections describe the concepts that make up StormCV. A basic under
 StormCV differs from Storm because the primary building blocks are Fetchers and Operations rather than Spouts / Bolts. StormCV topologies are created by defining and linking a number of Spouts / Bolts (as with normal Storm topologies) and specifying which Fetchers / Operations they should execute.
 
 + The **Model** contains a number of Java objects which are send from/to Spouts and Bolts. The model includes Frame, Feature and Descriptor classes which are (de) serialized to Storm Tuples automatically. Hence developers work with these objects rather than with Tuples.
-+ **Fetchers** are responsible for reading imaging data and are executed within Spout's
++ **Fetchers** are responsible for reading imaging data and are executed within Spouts.
 + **Operations** take one ore more objects from the model and produce zero or more output objects. They can for example receive a Frame and generate multiple Feature objects.
-+ **Groupings** are part of Storm and control the way data is routed through the platform
++ **Groupings** are part of Storm and control the way data is routed through the platform.
 
-The actual work is done by Fetchers and Operations rather than Spouts and Bolts. As a result StormCV contains only a small number of the latter and a far greater number 
+The actual work is done by Fetchers and Operations rather than Spouts and Bolts. As a result StormCV contains only a small number of the latter and a far greater number of the latter. 
 
 ### Model
 
-A data model containing common computer vision (CV) primitives forms the core of StormCV and are used to hold information and send them to bolts. The overview below is slightly simplified, see javadoc for a full description of these elements.
+A data model containing common computer vision (CV) primitives forms the core of StormCV and these models are used to hold information and send them to bolts. The overview below is slightly simplified, see javadoc for a full description of these elements.
 
 [[model.png]]
 
