@@ -79,7 +79,7 @@ Operations perform the actual analysis of data and are executed within Storm Bol
 
 2. BatchOperations: require two or more input elements before they can perform their operation. An example is the OpticalFlowOperation which requires two subsequent frames.
 
-StormCV contains a number of common Computer Vision operations. The list below shows the most important ones. Please the the javadoc for a full list and more documentation.
+StormCV contains a number of common Computer Vision operations. The list below shows the most important ones. Please consult the the javadoc for a full list and more documentation.
 
 1. ColorHistogramOperation: calculates the color histogram for a frame
 
@@ -95,7 +95,7 @@ StormCV contains a number of common Computer Vision operations. The list below s
 
 7. SequentialFrameOperation: a utility operation that can execute multiple Operations that work on a Frame object in sequence
 
-8. TilingOperation: Splits frames in a configurable number of tiles, each tile with get a new streamId
+8. TilingOperation: Splits frames in a configurable number of tiles, each tile will get a new streamId
 
 ### Batchers
 
