@@ -1,4 +1,32 @@
-Deploying a StormCV topology is not different from deploying any other Storm topology and requires a running Storm cluster (Zookeeper, Nimbus and Workers) you can use. Instructions on how to install such a cluster can be found in this [tutorial](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). There are multiple resources on this topic so feel free to search yourself as well (be aware of older versions since they might not be valid anymore). The repository contains a *boilerplate Maven project called stormcv-deploy*, follow these steps to set it up:
+Deploying a StormCV topology is not different from deploying any other Storm topology and requires a running Storm cluster (Zookeeper, Nimbus and Workers) you can use. The first step below describes the steps to set up a cluster on your local machine. If you already have a cluster running you can skip this and continue with the tutorial describing how to set up the stormcv-deploy project, package it and deploy it on your Storm cluster.
+
+**Step 1: set up a single node cluster**
+
+This section describes how to set up a single node cluster on your local machine. A more detailed description can be found in this [tutorial](http://storm.incubator.apache.org/documentation/Setting-up-a-Storm-cluster.html). There are multiple resources on this topic so feel free to search yourself as well (be aware of older versions since they might not be valid anymore).
+
+1. Download [Zookeeper 3.4.6](http://www.apache.org/dyn/closer.cgi/zookeeper/) at a convenient location 
+ +  open a terminal and start Zookeeper by executing *zkServer start* within the /bin directory
+2. Download Storm 0.9.2-incubating from the [Storm website](http://storm.apache.org/downloads.html) and edit /conf/storm.yaml to specify your local machine to be both zookeeper and nimbus and add 4 'workers' like this:
+
+```yaml
+storm.zookeeper.servers:
+    - "localhost"
+nimbus.host: "localhost"
+supervisor.slots.ports:
+    - 6700
+    - 6701
+    - 6702
+    - 6703
+```
+3. open a new terminal and start Nimbus by executing *storm nimbus* in Storm's /bin directory
+4. open a new terminal and start Supervisor by executing *storm supervisor* in Storm's /bin directory
+5. Optional: open a new terminal and start Storm UI by executing *storm ui* in Storm's /bin directory. Go to localhost:8080 to view Storm's web console
+
+At this point you should have at least three terminals open, each running one of the services started. In an operational setting it is advises to start all services under supervision but this is not needed for this tutorial.
+
+**Step 2: set up the stormcv-project**
+
+The repository contains a *boilerplate Maven project called stormcv-deploy*, follow these steps to set it up:
 
 1. Open eclipse and install the Maven plugin:
     + Eclipse menu choose: Help > Install new software
@@ -12,7 +40,7 @@ Deploying a StormCV topology is not different from deploying any other Storm top
 + choose Configure
 + Convert to Maven project
 
-**Step 1: build the topology and package it as a JAR file.**
+**Step 3: build the topology and package it as a JAR file.**
 
 The stormcv-deploy contains one class with a main method which contains the code to define and configure the topology. This code is almost the same as the code in the examples but should end with StormSubmitter  as shown below:
 ```java
@@ -31,23 +59,23 @@ The screenshot below shows the build process in eclipse, the jar file (including
 
 ![image alt text](maven_package.png)
 
-This will create two jar files within the target directory of stormcv_deploy: one without and one with *dependencies*. The one including the dependencies can be deployed on Storm clusters! 
+This will create two jar files within the target directory of stormcv-deploy: one without and one with *dependencies*. The one including the dependencies can be deployed on Storm clusters! 
 
 Any additional resources used by the topology like model files can be placed in the src/main/resources directory which will be included in the jar file. *Note, any opencv libraries build by yourself should also be put here so the platform can locate and load them!* Also see [this page](http://storm.incubator.apache.org/documentation/Maven.html) for more information on topology building using maven. 
 
-**Step 2: deploy the topology**
+**Step 4: deploy the topology**
 
 ***Note: StormCV is based on Storm 0.9.2 and it is advised to deploy it on storm clusters with the same version (or 0.9.1 which was tested)***
 
-Before you can deploy any topology you need to have a Storm build on your local machine. Download [storm 0.9.2](https://storm.apache.org/downloads.html) and extract it wherever you want. The bin directory contains the storm executable needed to deploy topologies, also see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)). To deploy the jar file generated in step 1 you have to execute the line below (the actual paths depends on your local setup!). 
+The bin directory of your Storm download contains the storm executable needed to deploy topologies, also see the [command line documentation](http://storm.incubator.apache.org/documentation/Command-line-client.html)). To deploy the jar file generated in step 3 you have to execute the line below (the actual paths depends on your local setup!). 
 
     storm jar stormcv-deploy-0.0.1-SNAPSHOT-jar-with-dependencies.jar nl.tno.stormcv.deploy.DeploymentTopology
 
-The topology is deployed on the nimbus node specified within the storm config file. Please note that the stormcv-deploy topology is intended to run on 13 cores. Please lower the number of specified streams and parallelism hints of spouts and bolts to deploy this on a smaller cluster! When you open Storm's Web-UI, probably on the Nimbus node of the clyster, and click your uploaded topology you will see something like the screenshot below. This screen contains a lot of information on the performance of your topology. It can be seen that the topology has been running for almost 3 minutes and the total time it takes from spout to streamer bolt is 1131 ms (including buffering etc). The UI also shows that the number of feature bolts is actually to high... this is seen from the capacity which is only 0.29 (i.e. 30% usage). This indicates that the number of bolts can be lowered to 3 (or 4 to be on the save side). 
+The topology is deployed on the nimbus node specified within the storm config file which is localhost if you executed step 1 above. When you open Storm's Web-UI and click your uploaded topology you will see something like the screenshot below. This screen contains a lot of information on the performance of your topology. It can be seen that the topology has been running for almost 3 minutes and the total time it takes from spout to streamer bolt is 1131 ms (including buffering etc). 
 
 ![web ui](storm-ui.png)
 
-By clicking the streamer you can find out on what node this bolt is running and you can access this node on port 8558 to view the webservice. Make sure there is no firewall blocking this port! The output should look like the screenshot below; six streams with SIFT and SURF points drawn into the frames.
+By clicking the streamer you can find out on what node this bolt is running and you can access this node on port 8558 to view the webservice. Make sure there is no firewall blocking this port! The output should look like the screenshot below which was the same topology but executed on slightly more streams (six streams being processed on 13 cores).
 
 ![web service](deployed_output.png)
 
