@@ -189,6 +189,10 @@ builder.setSpout("spout", new CVParticleSpout(
 	)) , 2 );
 ```
 
+### Example 8 - Background Subtraction
+
+This example shows the use of the BackgroundSubtractionOp operation class. The background operation uses the OpenCV MOG background subtraction class (BackgroundSubtractorMOG) to compute background using a Multiple-Of-Gaussians background model. Please see also the OpenCV tutorial [How to Use Background Subtraction Methods](http://docs.opencv.org/trunk/doc/tutorials/video/background_subtraction/background_subtraction.html)
+
 ### Running examples on a cluster
 
 Only a few lines of code need to be changed in order to prepare the topologies described above to be executed on a real cluster instead of on local machine. 
