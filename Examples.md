@@ -207,6 +207,30 @@ builder.setBolt("backgroundsubtraction", new SingleInputBolt( new BackgroundSubt
 		.shuffleGrouping("spout");
 ```
 
+### Example 9 - Contrast Enhancement
+
+This example shows the use of the GlobalContrastEnhancementOp class. The class has two contrast enhancement algorithms implemented: 
+* Grayscale equalize
+* HSV equalize
+
+The first algorithm converts frames to gray scale and than does a histogram equalize. The second algorithm keeps the color by only working on the intensity channel.
+
+![image alt text](contrast_enhancement_gray_equalize.png)
+
+![image alt text](contrast_enhancement_hsv_equalize.png)
+
+```java
+// now create the topology itself (spout -> contrast enhancement --> streamer)
+TopologyBuilder builder = new TopologyBuilder();
+
+// just one spout reading streams; i.e. this spout reads two streams in parallel
+builder.setSpout( "spout", new CVParticleSpout( new StreamFrameFetcher( urls ).frameSkip( frameSkip ) ), 1 );
+
+// add bolt that does contrast enhancement (choose HSV_EQUALIZE_HIST or GRAY_EQUALIZE_HIST as algorithm)
+builder.setBolt( "contrastenhancement", new SingleInputBolt( new GlobalContrastEnhancementOp().setAlgorithm( CEAlgorithm.HSV_EQUALIZE_HIST ) ), 1 )
+		.shuffleGrouping( "spout" );
+```
+
 ### Running examples on a cluster
 
 Only a few lines of code need to be changed in order to prepare the topologies described above to be executed on a real cluster instead of on local machine. 
