@@ -197,13 +197,13 @@ This example shows the use of the BackgroundSubtractionOp operation class. The b
 
 ```java
 // now create the topology itself (spout -> background subtraction --> streamer)
-		TopologyBuilder builder = new TopologyBuilder();
+TopologyBuilder builder = new TopologyBuilder();
 
-		// just one spout reading streams; i.e. this spout reads two streams in parallel
-		builder.setSpout("spout", new CVParticleSpout( new StreamFrameFetcher(urls).frameSkip(frameSkip) ), 1 );
+// just one spout reading streams; i.e. this spout reads two streams in parallel
+builder.setSpout("spout", new CVParticleSpout( new StreamFrameFetcher(urls).frameSkip(frameSkip) ), 1 );
 
-		// add bolt that does background subtraction (choose MOG or MOG2 as algorithm)
-		builder.setBolt("backgroundsubtraction", new SingleInputBolt( new BackgroundSubtractionOp().setAlgorithm(BSAlgorithm.MOG)), 1)
+// add bolt that does background subtraction (choose MOG or MOG2 as algorithm)
+builder.setBolt("backgroundsubtraction", new SingleInputBolt( new BackgroundSubtractionOp().setAlgorithm(BSAlgorithm.MOG)), 1)
 		.shuffleGrouping("spout");
 ```
 
