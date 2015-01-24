@@ -193,6 +193,20 @@ builder.setSpout("spout", new CVParticleSpout(
 
 This example shows the use of the BackgroundSubtractionOp operation class. The background operation uses the OpenCV MOG background subtraction class (BackgroundSubtractorMOG) to compute background using a Multiple-Of-Gaussians background model. Please see also the OpenCV tutorial [How to Use Background Subtraction Methods](http://docs.opencv.org/trunk/doc/tutorials/video/background_subtraction/background_subtraction.html)
 
+![image alt text](background_subtraction_output.png)
+
+```java
+// now create the topology itself (spout -> background subtraction --> streamer)
+TopologyBuilder builder = new TopologyBuilder();
+
+// just one spout reading streams; i.e. this spout reads two streams in parallel
+builder.setSpout("spout", new CVParticleSpout( new StreamFrameFetcher(urls).frameSkip(frameSkip) ), 1 );
+
+// add bolt that does background subtraction (choose MOG or MOG2 as algorithm)
+builder.setBolt("backgroundsubtraction", new SingleInputBolt( new BackgroundSubtractionOp().setAlgorithm(BSAlgorithm.MOG)), 1)
+		.shuffleGrouping("spout");
+```
+
 ### Running examples on a cluster
 
 Only a few lines of code need to be changed in order to prepare the topologies described above to be executed on a real cluster instead of on local machine. 
