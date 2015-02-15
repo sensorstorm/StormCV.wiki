@@ -6,7 +6,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 + [StormCV's components](Basics): description of StormCV's data model and basic interfaces (Operation, Batcher, Fetcher)
 + [Deploying](Deploying): describes how StormCV topologies can be packaged and deployed on Storm clusters, for example on Amazon
 + [Advanced](Advanced): describes how you can make your own Operations, extend the model, implement groupings etc.
-+ [Javadoc](http://sensorstorm.github.io/StormCV/javadocs/0.7.0/): StormCV's java documentation
++ [Javadoc](http://sensorstorm.github.io/StormCV/javadocs/0.7.1/): StormCV's java documentation
 + [Maven](Maven): how to use Maven to get StormCV dependencies and package jar files which can be deployed
 + [DRPC](DRPC): option to build DRPC topologies *(alpha status and not yet in master branch!)*
 
