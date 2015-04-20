@@ -1,4 +1,4 @@
-Apache Storm supports [DRPC topologies](https://storm.apache.org/documentation/Distributed-RPC.html) which can be useful for computer vision use-cases as well (training of classifiers, executing image queries on some database etc). A first implementation of DRPC within StormCV can be found in the drpc branch of the project. Please note that this is a first attempt for now and it has not yet been fully tested!
+Apache Storm supports [DRPC topologies](https://storm.apache.org/documentation/Distributed-RPC.html) which can be useful for computer vision use-cases as well (training of classifiers, executing image queries on some database etc). 
 
 We are aware the current implementation is based on the deprecated LinearDRPCTopologyBuilder instead of Trident but was easier to start with since it is closer to the StormCV primitives already in place.
 
