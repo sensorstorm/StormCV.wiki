@@ -8,7 +8,7 @@ StormCV enables the use of Storm for video processing by adding computer vision 
 + [Advanced](Advanced): describes how you can make your own Operations, extend the model, implement groupings etc.
 + [Javadoc](http://sensorstorm.github.io/StormCV/javadocs/0.7.1/): StormCV's java documentation
 + [Maven](Maven): how to use Maven to get StormCV dependencies and package jar files which can be deployed
-+ [DRPC](DRPC): option to build DRPC topologies *(alpha status and not yet in master branch!)*
++ [DRPC](DRPC): option to build DRPC topologies (currently build on deprecated api's, not on Trident!)
 
 # Prerequisites
 In order to work with StormCV you need three things:
